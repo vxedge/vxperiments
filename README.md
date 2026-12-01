@@ -23,7 +23,9 @@ hypothesis gets its own experiment.
 | `exp-003` | **H4**: co-located OTA does not compromise the ADAS slice | **Holds**: Δp50 −0.3 µs, inside IQR | [`results/exp-003/`](results/exp-003/exp-003-summary.md) |
 | `exp-010` | **H2**: real S-NSSAI slicing vs static VLAN mapping | **Holds**: p99 growth 0.95× vs 0.91× | [`results/exp-010/`](results/exp-010/exp-010-summary.md) |
 | `exp-005` | Cold-start / first-packet latency after zone boot | Effect confirmed in 20 of 20 reps | [`experiments/exp-005/`](experiments/exp-005/) |
-| `exp-014` | Wiring-harness topology: star vs daisy chain | Effect holds | [`experiments/exp-014/`](experiments/exp-014/) |
+| `exp-014` | Wiring-harness topology: star, daisy chain and ring | Effect holds; the ring bounds the farthest zone at two hops | [`results/exp-014-repro-2026-11-13/`](results/exp-014-repro-2026-11-13/exp-014-summary.md) |
+| `exp-016` | The Kuksa databroker measured across a slice | +8 µs publish, +11 µs actuate at p50 | [`results/broker-slice-main-2026-11-04/`](results/broker-slice-main-2026-11-04/) |
+| `exp-018` | DDS, SOME/IP and CAN-signal traffic against the ADAS slice | **Holds**: p99 53.4–55.7 µs, 53.7 µs idle | [`results/exp-018-repro-2026-11-13/`](results/exp-018-repro-2026-11-13/exp-018-summary.md) |
 
 The summaries in `results/` are the primary record. Every number published from them is
 registered in [`docs/FACTS.md`](https://github.com/vxedge/docs/blob/main/FACTS.md), the one file the
@@ -33,10 +35,8 @@ it. Superseded campaigns are kept alongside the current ones and are never delet
 
 The raw per-run archives are a dataset on Zenodo,
 [10.5281/zenodo.23804197](https://doi.org/10.5281/zenodo.23804197) (all versions). The current
-version, 2026-11-v2, is [10.5281/zenodo.24192950](https://doi.org/10.5281/zenodo.24192950), and the
-GitHub release
-[`archives-2026-11-v2`](https://github.com/vxedge/vxarchives/releases/tag/archives-2026-11-v2) of
-vxedge/vxarchives mirrors it file for file. The summaries stay in git.
+version, 2026-11-v2, is [10.5281/zenodo.24192950](https://doi.org/10.5281/zenodo.24192950). The
+summaries stay in git.
 
 ## Packages
 
@@ -137,7 +137,7 @@ release workflow. CI then:
 - plans each package's campaign for its default and every profile on an unprivileged vxedged;
 - checks that `catalog.yaml` is current, and that no package a release published changed without
   a new version;
-- runs verdict parity, the scenario proof and the exp-010 notebook check.
+- runs verdict parity and the scenario proof.
 
 A tag `vMAJOR.MINOR.PATCH` publishes a catalogue release. Each package is packed and pushed to
 `ghcr.io/vxedge/experiments/<name>`, tagged with its own version from `vxp.yaml`, and attested.

@@ -14,10 +14,7 @@ superseded campaign stays beside the one that replaced it.
 
 Run archives are not committed. The published ones are the Zenodo dataset
 [10.5281/zenodo.23804197](https://doi.org/10.5281/zenodo.23804197) (all versions); version
-2026-11-v2 is [10.5281/zenodo.24192950](https://doi.org/10.5281/zenodo.24192950), mirrored as the
-GitHub release
-[`archives-2026-11-v2`](https://github.com/vxedge/vxarchives/releases/tag/archives-2026-11-v2) of
-vxedge/vxarchives. A campaign run from a package writes its archives, `campaign.json` and
+2026-11-v2 is [10.5281/zenodo.24192950](https://doi.org/10.5281/zenodo.24192950). A campaign run from a package writes its archives, `campaign.json` and
 `verdict.json` under `results/<campaign id>/` in the package's folder by default.
 
 Verdicts come from vxedge judging a package's criteria over archives:

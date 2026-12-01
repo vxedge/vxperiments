@@ -52,6 +52,8 @@ than a repo tag.
 
 ### Changed
 
+- `README.md` lists exp-014's ring, exp-016 and exp-018 in the results index, and no longer names a notebook
+  check. `README.md`, `AGENTS.md` and `results/README.md` name the Zenodo record alone for the raw archives.
 - vx-vehicle-04's attach adapter marks its guest with `vx.slot=$VX_SLOT`, so another vehicle can come up beside
   it; the vehicle now needs vxedge 0.34.2.
 - CI validates every package with vxedge 0.32.0, which runs each run's uplink side in its own
@@ -86,8 +88,7 @@ than a repo tag.
   vxedged started locally built images by bare name.
 - `README.md` and `AGENTS.md` describe the package-only repository: the packages and
   `catalog.yaml`, how to validate, plan, run and judge a package with vxedge, how `results/`
-  relates to the Zenodo record (2026-11-v2, mirrored as the vxarchives release
-  `archives-2026-11-v2`), verdict parity, the exp-010 notebook exception, and the catalogue
+  relates to the Zenodo record (2026-11-v2), verdict parity, the exp-010 notebook exception, and the catalogue
   release. `results/README.md` describes the frozen record as it is now.
 - `results/exp-001-measurements-2026-11-09` and `results/done-means-gate-2026-11-10` link the
   runner, notebook and criteria they name at the `v0.2.1` tag. Their accounts are unchanged.
