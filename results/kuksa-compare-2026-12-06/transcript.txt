@@ -1,0 +1,57 @@
+KUKSA Databroker comparison for exp-015, 2026-12-06
+
+Source
+======
+vxperiments: 8713189417fb44a7d4704f1e35905c221b0cc1e6
+package: vxedge/exp-015 0.2.1
+package digest: sha256:69111c13d29ff02cea6173e6e56c35e01bcf2f95897426ef5d1672a57699072f
+lock: experiments/exp-015/vxp.lock, sha256:f9c922121862a8525f942235f807ace39726c0696a73f78d8f6193bf45165e1d
+
+Images
+-------
+0.7.1 ghcr.io/eclipse-kuksa/kuksa-databroker@sha256:529d8c6d3cc223362667672978bcb8f92c4d356b25aedd336e7a2e004d7279bd
+      databroker --version: 0.7.1, commit a79e2420b319cedccd98298e2a75ee78cfca4b87
+0.7.2 ghcr.io/eclipse-kuksa/kuksa-databroker@sha256:27a134f15e3caf79156c72434123babb26e9b80bd5423434c85061d074f74658
+      databroker --version: 0.7.2, commit 23914e2bb81fea9168aaad132c1895ba749cfb4a
+
+The OCI images were copied with skopeo by digest, extracted to temporary directories, and started with:
+  ./app/databroker --address 127.0.0.1 --port <free-port> --insecure --vss <root>/vss_release_6.0.json
+
+Direct broker checks
+--------------------
+For each version, the pinned vxparts kuksa.val.v2 client (kuksa-client 0.6.0) reported:
+  info: ok, matching version and image commit
+  metadata Vehicle.Speed: ok, DATA_TYPE_FLOAT, unit km/h, id 1232
+  publish/get Vehicle.Speed 51.5: ok, read back 51.5
+  subscribe Vehicle.Speed: six updates, ordered 51.5, 10, 20, 30, 40, 50
+  provide Vehicle.Exterior.AirTemperature: three sends accepted (18.5, 19.5, 20.5)
+  provide StateOfCharge.Current: 50.5 accepted; 150 rejected with ERROR_CODE_INVALID_ARGUMENT
+  provide-actuator Trunk.Rear.IsOpen: claim accepted
+  second claim: ALREADY_EXISTS
+
+On 0.7.2, the actuation provider also received requests in each of these modes:
+  ok, silent, slow:1000, error
+The northbound Actuate call returned ok immediately in all four cases, including the silent/slow/error
+providers. This matches the published 0.7.1 observation that ok means forwarded, not completed by the actuator.
+
+vxvhal compatibility
+--------------------
+Source: vxvhal commit 7e4279c0f06d9b1de5ebc9658cf5b3d75e063ed6
+Command: VXVHAL_TEST_DATABROKER=http://127.0.0.1:<free-port> cargo test --locked --test databroker
+Test: a_published_vss_speed_reaches_the_vhal_api_converted
+0.7.1: 1 passed, 0 failed
+0.7.2: 1 passed, 0 failed
+
+The test covered Vehicle.Speed publication, VHAL read conversion, the property stream, an unmapped property,
+and SetValues access denial.
+
+Campaign attempt
+----------------
+campaign plan: passed; 1 trial (1 point x 1 repetition), about 930 s
+campaign start: isolated /tmp copy with only the databroker image digest replaced by the 0.7.2 digest;
+              --unlocked and request id exp-015-105-072
+result: failed during gateway provisioning before the vehicle started
+error: vxedged cannot enter network namespace `vxh0`: it needs CAP_SYS_ADMIN
+teardown: sudo nft cleanup was blocked by the host's no-new-privileges policy
+leak check: no vx netns, links, processes, qemu, cloud-hypervisor, vxcapsule, or vx nft tables from this run
+pre-existing exited vx* containers were preserved
