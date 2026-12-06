@@ -13,6 +13,11 @@ than a repo tag.
 
 ### Added
 
+- `results/kuksa-compare-2026-12-06`: direct KUKSA Databroker 0.7.1/0.7.2 comparison for exp-015. Read, stream,
+  provider, range-rejection and actuation checks pass for both pinned images; vxvhal's read/stream test passes
+  against both. The full vehicle campaign is recorded as blocked by this host's missing `CAP_SYS_ADMIN`, with the
+  frozen 0.7.1 package and published result preserved.
+
 - `results/all-backends-gate-2026-11-19`: the vxAPI gate on vxedge 0.34.2 and vxmcp 0.7.0, every node backend on
   vx-vehicle-04 beside vx-vehicle-02 in a slot of its own. Core 3 of 3 runs, 190 checks, 0 failed, with the fleet
   tools (`run_status`, `run_down`); traffic on exp-001-ws with its zones up, 12 checks, 0 failed.

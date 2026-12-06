@@ -1,0 +1,26 @@
+schema: vxp-lock/1
+package:
+  id: vxedge/exp-015
+  version: 0.2.1
+locked_with: 0.31.0
+files:
+  README.md: sha256:8563e16c011f76194a4e444f5be4752c9cb78ceaf23710ed37a31e70218b7646
+  main.yaml: sha256:347e1840ef0f5a3d5b9334a3561e462d86e0dbb64fd474dd211ccd6ce61afbac
+  parts.yaml: sha256:3b3f4cadc1f43cf1a96524255160fc6face34052a4a49425c5cf6a7f55c270d7
+  vehicle.yaml: sha256:b652d321018b58f39efd1988dcbf3d6571abf353d263d4cd4036d9ebe301f4fa
+  vxp.yaml: sha256:aa69ae4507d2c15cd190e0c7da228c500c0f79a584cddcd37676e11dc1076d97
+parts:
+- ref: ghcr.io/vxedge/parts/zone/linux/stack/probe-bundle
+  digest: sha256:dce921197fa93f7a6bd306b1748b93785e329e443504bd2113a98ccfad52c5e6
+- ref: ghcr.io/vxedge/parts/zone/wasm/app/reflector-capsule
+  digest: sha256:4392871714b302e17dc9f81518d4768093bbfbddac6dbc9c10a517a9f286654d
+images:
+- ref: ghcr.io/eclipse-kuksa/kuksa-can-provider/can-provider
+  digest: sha256:41f5abffe30be4dd0bf6d82f28ca149d327e2d6de8619b562a12035a30da0c8e
+- ref: ghcr.io/eclipse-kuksa/kuksa-databroker
+  digest: sha256:529d8c6d3cc223362667672978bcb8f92c4d356b25aedd336e7a2e004d7279bd
+- ref: ghcr.io/vxedge/parts/agent/probe/app/vxprobe:0.1.1
+  digest: sha256:b3f22650146dcae004589d311fcd8f231bd2e058f8cb50a7d2a766519210fd6d
+- ref: ghcr.io/vxedge/parts/svc/signal/app/kuksa-v2-client:0.1.0
+  digest: sha256:aed1c8d13ff7a421d3bd0907956cf1934b954bc0698fef8a84daa1e0dc890aaa
+vendored: []
