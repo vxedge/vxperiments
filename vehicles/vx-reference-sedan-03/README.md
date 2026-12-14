@@ -35,6 +35,8 @@ vxedge vehicle down --manifest .
 
 The AAOS read: publish to Kuksa inside `ivi-gw` (`podman run --network container:vx-ivi-gw-infra` with the
 Kuksa CLI) and read `cmd car_service get-property-value PERF_VEHICLE_SPEED` over `adb`.
+vxvhal also lets the guest set the driver's temperature (`HVAC_TEMPERATURE_SET`, 16 to 28 °C); a write needs a
+provider of that signal on the databroker.
 `results/aaos-zone-2026-11-08` is the first run, and `results/aaos-gate-2026-11-08` the 10-of-10 vxAPI gate
 (vxedge 0.9.1).
 
