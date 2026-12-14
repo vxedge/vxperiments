@@ -57,6 +57,8 @@ than a repo tag.
 
 ### Changed
 
+- `vx-reference-sedan-03` runs vxvhal 0.3.1 (was 0.1.1). Its default mapping adds one writable property, the
+  driver's temperature (`HVAC_TEMPERATURE_SET`, 16 to 28 °C), so the AAOS guest can now write to the vehicle.
 - `README.md` lists exp-014's ring, exp-016 and exp-018 in the results index, and no longer names a notebook
   check. `README.md`, `AGENTS.md` and `results/README.md` name the Zenodo record alone for the raw archives.
 - vx-vehicle-04's attach adapter marks its guest with `vx.slot=$VX_SLOT`, so another vehicle can come up beside
