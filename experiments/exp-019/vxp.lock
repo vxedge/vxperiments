@@ -1,0 +1,20 @@
+schema: vxp-lock/1
+package:
+  id: vxedge/exp-019
+  version: 0.1.0
+locked_with: 0.35.1
+files:
+  README.md: sha256:0e71cd5d08a8ece4b441318e8ff025d3ea6ac978fbb71cbeee8be040d4f14d8b
+  assets/README.md: sha256:4417db45a902b55a7c9ea09b5ad47aa8756091a25946e75db1dc99069fd085df
+  assets/zone-fl.dbc: sha256:402ea7c5c7f5bb5a4732e99f19375bc8f0a660b49a08c119d264af6c99d12a10
+  main.yaml: sha256:80846a50542e966e28513b210bab129757acbdd58eb8880fb5e5a6833ef445d6
+  parts.yaml: sha256:f892327c6fcf6814cb98112c2981d7aba75cc93b492bcff5801fd210c49ee7ad
+  parts/README.md: sha256:16508813a77fc2dbf9b8a949ecd87cbc58dc244559d24c31a4f25dbb0af0ce31
+  tools/README.md: sha256:902754458547a8ed6cc19b11b257da52f54496c453e1f273c5bce9095ecda37e
+  vehicle.yaml: sha256:390b5558426286d0b72aa51ac19ead4ef9fe5532d6d172221391c7a8df57bb6c
+  vxp.yaml: sha256:4f6c6a2660dc5057b3275380f4408c08ad605e7f5d77a3761c63e55de27e9407
+parts: []
+images:
+- ref: registry.k8s.io/pause
+  digest: sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c
+vendored: []

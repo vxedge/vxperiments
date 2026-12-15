@@ -1,0 +1,42 @@
+kind: vehicle
+id: vx-can-zone-vehicle
+class: road
+subtype: car
+
+zones:
+  front-left: {}
+  rear-left: {}
+
+# The zone controller joins the door ECU's CAN FD bus to the ADAS slice. Two load devices send to
+# the uplink side, one per slice: only one of them sends in any trial.
+devices:
+  zonefl:      { role: zone-controller, zone: front-left, backend: container }
+  doorfl:      { role: ecu, zone: front-left, backend: container }
+  infot-load:  { role: zone-controller, zone: rear-left, backend: container }
+  adas-load:   { role: zone-controller, zone: rear-left, backend: container }
+
+functions:
+  zone-fn:       { deployed_on: zonefl }
+  door-fn:       { deployed_on: doorfl }
+  infot-load-fn: { deployed_on: infot-load }
+  adas-load-fn:  { deployed_on: adas-load }
+
+links:
+  - { id: eth-fl, endpoints: [{ node: zonefl, port: eth0, ip: 10.101.0.11/24 }], slice: adas }
+  - { id: eth-adas-load, endpoints: [{ node: adas-load, port: eth0, ip: 10.101.0.21/24 }], slice: adas }
+  - { id: eth-infot-load, endpoints: [{ node: infot-load, port: eth0, ip: 10.103.0.2/24 }], slice: infotainment }
+  - id: can-fl
+    kind: can
+    endpoints: [zonefl:can0, doorfl:can0]
+    harness: { medium: CAN-FD, length_m: 3.1 }
+    dbc: assets/zone-fl.dbc
+
+gateways:
+  gw-fl:
+    type: can
+    on: zonefl
+    via: eth-fl
+    peer: internet
+    image: { url: localhost/vxedge/vxcangw:dev, kind: container }
+    routes:
+      - { bus: can-fl, to_bus: [WindowCommand], from_bus: [WindowStatus] }
