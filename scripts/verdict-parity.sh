@@ -8,7 +8,7 @@
 #   VXEDGE=/path/to/vxedge scripts/verdict-parity.sh --fetch   # archives from the Zenodo record
 #
 # --fetch downloads each dataset from the pinned version of the Zenodo record that holds the raw
-# archives (10.5281/zenodo.23804197; version 2026-11-v2, 10.5281/zenodo.24192950) and checks it
+# archives (10.5281/zenodo.23804197; version 2026-12, 10.5281/zenodo.25301643) and checks it
 # against scripts/parity/SHA256SUMS, that version's published SHA256SUMS, first.
 #
 # A dataset named `results/<folder>` is a run committed here as each step's text output, from
@@ -18,7 +18,8 @@
 # A `--name` pattern of `-` means a campaign wrote the archives and they name their own trials.
 #
 # Not covered: exp-005's and exp-010's frozen sets (their archives hold probe summaries, not
-# samples; exp-010's H2 is judged from its live repro, results/exp-010-repro-2026-11-13) and the
+# samples; exp-010's H2 is judged from its live repro, results/exp-010-repro-2026-11-13, against
+# exp-001 as a reference campaign, which this script does not supply) and the
 # quick-profile sets (a
 # different top load and a pipeline check only, never reported).
 set -euo pipefail
@@ -26,7 +27,7 @@ cd "$(dirname "$0")/.."
 vxedge=${VXEDGE:-vxedge}
 table=scripts/parity/parity.tsv
 sums=$PWD/scripts/parity/SHA256SUMS
-record=https://zenodo.org/records/24192950/files
+record=https://zenodo.org/records/25301643/files
 archives=results
 built=()
 cleanup() { rm -rf "${built[@]}"; [ "$archives" = results ] || rm -rf "${archives:?}"; }
