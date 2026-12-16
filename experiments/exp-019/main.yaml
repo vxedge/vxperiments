@@ -1,0 +1,106 @@
+kind: experiment
+id: exp-019
+
+# Does an uplink saturated by infotainment traffic delay a CAN FD command that crosses a zone
+# gateway and the ADAS slice? A probe on the uplink side sends WindowCommand through the gateway to
+# the door ECU, which answers with WindowStatus; the answer crosses the shaped uplink once, on the
+# way back. One variable: the infotainment load. The control arm puts the same load in the
+# command's own slice, to show that the slice classes, not an idle host, keep the command fast.
+vehicles: [vx-can-zone-vehicle]
+baseline: bl-exp-019
+
+network:
+  defaults:
+    bandwidth: 500000000        # 500 mbit at the shared uplink, exp-001's rate
+  slices:
+    - id: adas
+      mode: vlan
+      vlan: 101
+      qos: { min_rate_mbps: 100, max_rate_mbps: 200, priority: 1 }
+    - id: infotainment
+      mode: vlan
+      vlan: 103
+      qos: { min_rate_mbps: 0, max_rate_mbps: 400, priority: 5 }
+
+traffic_profiles:
+  infotainment-load: { source: infot-load, target: internet, bandwidth_mbps: 0, payload_bytes: 1200 }
+  adas-load: { source: adas-load, target: internet, bandwidth_mbps: 0, payload_bytes: 1200 }
+
+results:
+  artifact_dir: results/exp-019
+  upload: false
+
+hypothesis:
+  id: can-uplink
+  statement: "With infotainment load up to 1.2x the uplink rate, the CAN command round trip through the zone gateway keeps p99 within 2x of idle and under 1 ms, with no loss."
+
+parameters:
+  info_mbps: { type: integer, unit: Mbit/s, default: 0, min: 0, max: 1000,
+               binds: "traffic_profiles[infotainment-load].bandwidth_mbps" }
+  adas_mbps: { type: integer, unit: Mbit/s, default: 0, min: 0, max: 1000,
+               binds: "traffic_profiles[adas-load].bandwidth_mbps" }
+
+# A message-path test: the ECU copies the request's payload back (ARCHITECTURE.md §6.0.3).
+measurements:
+  door-path: { kind: can-rtt-probe, from: internet, to: doorfl,
+               request: WindowCommand, reply: WindowStatus, rate_pps: 200 }
+
+services:
+  telemetry:
+    id: telemetry-01
+    type: telemetry
+    image: { url: local/vxtelemetry:host-process, kind: container }
+    config: { interval_s: 2, duration_s: 60 }
+
+metrics:
+  - { id: p99, kind: gauge, unit: s, entity: measurements/door-path, series: vxprobe_rtt_seconds,
+      labels: { quantile: "0.99" } }
+  - { id: lost, kind: counter, unit: "1", entity: measurements/door-path, series: vxprobe_lost_total }
+  - { id: sent, kind: counter, unit: "1", entity: measurements/door-path, series: vxprobe_sent_total }
+  - { id: loss_pct, kind: gauge, unit: "%", entity: measurements/door-path, ratio: [lost, sent],
+      factor: 100 }
+
+# Each loaded arm, judged on its own against idle: median p99 within 2x of idle's and under 1 ms,
+# and no request lost in any trial.
+criteria:
+  - id: l120
+    all:
+      - { id: l120-p99, op: le, lhs: { metric: p99, aggregate: median, select: { arm: l120 } },
+          rhs: { metric: p99, aggregate: median, select: { arm: idle }, factor: 2.0 } }
+      - { id: l120-1ms, op: le, lhs: { metric: p99, aggregate: median, select: { arm: l120 } },
+          rhs: { value: 0.001, unit: s } }
+      - { id: l120-loss, op: le, lhs: { metric: loss_pct, aggregate: max, select: { arm: l120 } },
+          rhs: { value: 0, unit: "%" } }
+  - id: l100
+    all:
+      - { id: l100-p99, op: le, lhs: { metric: p99, aggregate: median, select: { arm: l100 } },
+          rhs: { metric: p99, aggregate: median, select: { arm: idle }, factor: 2.0 } }
+      - { id: l100-1ms, op: le, lhs: { metric: p99, aggregate: median, select: { arm: l100 } },
+          rhs: { value: 0.001, unit: s } }
+      - { id: l100-loss, op: le, lhs: { metric: loss_pct, aggregate: max, select: { arm: l100 } },
+          rhs: { value: 0, unit: "%" } }
+  # Not part of the hypothesis: the same load in the command's own slice must hurt it, or the
+  # loaded arms' pass would not show that the slice classes did the work.
+  - id: control
+    all:
+      - { id: control-p99, op: gt, lhs: { metric: p99, aggregate: median, select: { arm: ctl120 } },
+          rhs: { metric: p99, aggregate: median, select: { arm: l120 } } }
+
+# 5 repetitions of seven arms, 10 s of load before a 60 s probe window: 12,000 requests a trial.
+# Loads are fractions of the 500 mbit uplink. `quick` checks the pipeline only and is never
+# reported.
+campaign:
+  arms:
+    idle:   { info_mbps: 0,   adas_mbps: 0 }
+    l50:    { info_mbps: 250, adas_mbps: 0 }
+    l80:    { info_mbps: 400, adas_mbps: 0 }
+    l100:   { info_mbps: 500, adas_mbps: 0 }
+    l120:   { info_mbps: 600, adas_mbps: 0 }
+    ctl100: { info_mbps: 0,   adas_mbps: 500 }
+    ctl120: { info_mbps: 0,   adas_mbps: 600 }
+  repetitions: 5
+  warmup_s: 10
+  duration_s: 60
+  profiles:
+    quick: { repetitions: 1, warmup_s: 5, duration_s: 15 }
+    repro: { repetitions: 5 }

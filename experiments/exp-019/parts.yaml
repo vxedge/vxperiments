@@ -1,0 +1,20 @@
+kind: baseline
+id: bl-exp-019
+
+# The door ECU runs vxcangw's echo, which copies each WindowCommand's payload into a WindowStatus:
+# the probe is a message-path test, not a test of door software. The zone controller's own
+# payload does nothing; its gateway joins the same container group.
+parts:
+  - ref: registry.k8s.io/pause
+    kind: container
+    digest: sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c
+    target_ids: zone-fn
+  - ref: ghcr.io/vxedge/parts/zone/linux/middleware/vxcangw
+    kind: container
+    digest: sha256:cf5290bfbf8343f919334b4170946cd9410366809248f2a852877b07e319c375
+    target_ids: door-fn
+    run:
+      args: [echo, --interface, can0, --request, 'WindowCommand=0x100:std:fd:64',
+             --reply, 'WindowStatus=0x101:std:fd:64']
+  - ref: local/vxtraffic:host-process
+    target_ids: [infot-load-fn, adas-load-fn]

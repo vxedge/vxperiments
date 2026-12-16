@@ -1,0 +1,13 @@
+# Package descriptor for exp-019 (CAN commands under uplink load): packaging only, so a version
+# bump never touches experiment content. The catalogue alias is `exp-019`.
+schema: vxp/1
+id: vxedge/exp-019
+version: 0.1.0
+entry: main.yaml
+title: CAN FD command path through a zone gateway under uplink load, with a same-slice control
+license: Apache-2.0
+authors: [{ org: vxedge }]
+requires:
+  vxedge: ">=0.36.0"
+  gpu: none
+  backends: [container]

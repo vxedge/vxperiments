@@ -130,3 +130,15 @@ packages:
   folder: experiments/exp-018
   registry: ghcr.io/vxedge/experiments/exp-018:0.1.0
   frozen_campaign: null
+- alias: exp-019
+  id: vxedge/exp-019
+  version: 0.1.0
+  digest: sha256:34fd2abda11dc52139f1970ff5ad0ac5955ee29e785a960ae609634a5a7d3de4
+  title: CAN FD command path through a zone gateway under uplink load, with a same-slice control
+  hypothesis:
+    id: can-uplink
+    statement: With infotainment load up to 1.2x the uplink rate, the CAN command round trip through the
+      zone gateway keeps p99 within 2x of idle and under 1 ms, with no loss.
+  folder: experiments/exp-019
+  registry: ghcr.io/vxedge/experiments/exp-019:0.1.0
+  frozen_campaign: null
