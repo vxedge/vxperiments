@@ -13,6 +13,12 @@ than a repo tag.
 
 ### Added
 
+- Verdict parity reads Zenodo version 2026-12 ([10.5281/zenodo.25301643](https://doi.org/10.5281/zenodo.25301643))
+  and checks three more campaigns: `exp-014-repro-2026-11-13`, `exp-018-repro-2026-11-13` and
+  `exp-019-repro-2026-12-16`. All 19 datasets give their published verdicts with vxedge 0.36.0. exp-010's
+  2026-11-13 repro is in that version too, but stays out of the table: its H2 is judged against exp-001 as a
+  reference campaign, which the script does not supply.
+
 - `results/exp-019-repro-2026-12-16`: exp-019's first live run, on vxedge 0.36.0 and vxagents 0.3.0 release builds,
   35 trials, lock checked. PASS: with the uplink loaded to 1.2x its rate by infotainment traffic, the CAN command's
   median p99 is 105.7 µs against 111.9 µs idle, with no loss; the same load on its own slice raises it to about

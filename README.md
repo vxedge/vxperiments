@@ -35,7 +35,7 @@ it. Superseded campaigns are kept alongside the current ones and are never delet
 
 The raw per-run archives are a dataset on Zenodo,
 [10.5281/zenodo.23804197](https://doi.org/10.5281/zenodo.23804197) (all versions). The current
-version, 2026-11-v2, is [10.5281/zenodo.24192950](https://doi.org/10.5281/zenodo.24192950). The
+version, 2026-12, is [10.5281/zenodo.25301643](https://doi.org/10.5281/zenodo.25301643). The
 summaries stay in git.
 
 ## Packages
@@ -121,12 +121,13 @@ VXEDGE=/path/to/vxedge scripts/verdict-parity.sh --fetch
 ```
 
 This downloads each dataset in [`scripts/parity/parity.tsv`](scripts/parity/parity.tsv) from Zenodo
-version 2026-11-v2, checks it against [`scripts/parity/SHA256SUMS`](scripts/parity/SHA256SUMS), that
+version 2026-12, checks it against [`scripts/parity/SHA256SUMS`](scripts/parity/SHA256SUMS), that
 version's published checksums, and judges it with the criteria of the package the table names. It
 needs `curl`, `jq`, and `python3` with PyYAML. Every dataset must give its published verdict, and
-all 16 do. exp-005's and exp-010's archives hold probe summaries, not samples, so they are not in
+all 19 do. exp-005's and exp-010's archives hold probe summaries, not samples, so they are not in
 the table. exp-010 has run live as a package since: its 2026-11-13 repro, judged by
-`vxedge campaign verdict`, is [`results/exp-010-repro-2026-11-13`](results/exp-010-repro-2026-11-13/exp-010-summary.md).
+`vxedge campaign verdict` against exp-001 as a reference, is [`results/exp-010-repro-2026-11-13`](results/exp-010-repro-2026-11-13/exp-010-summary.md).
+Its archives are in version 2026-12, but the parity script does not supply reference campaigns.
 
 ## Checks and releases
 
