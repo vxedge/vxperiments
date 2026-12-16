@@ -1,5 +1,5 @@
 # The vxedge release the CI "workspace validation" job downloads and runs.
 # Bump both lines together: version from https://github.com/vxedge/vxedge/releases, sha256 of the
 # x86_64 archive from that release's SHA256SUMS.
-version=0.35.0
-sha256=d10055a0dbb4338ecc79e7a5c1fadb3525d6250077714d5d8167162f6bf3dabe
+version=0.36.0
+sha256=113d9cd736028a0f26d8ea6b971b593809bdbe4b5d1bf219e96911b286bfac7b

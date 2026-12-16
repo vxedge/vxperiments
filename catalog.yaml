@@ -133,7 +133,7 @@ packages:
 - alias: exp-019
   id: vxedge/exp-019
   version: 0.1.0
-  digest: sha256:9041dc79c8395a371cffbbdd9f88dc7c1fb69e3554ea8e8fce08ffe7c118e608
+  digest: sha256:34fd2abda11dc52139f1970ff5ad0ac5955ee29e785a960ae609634a5a7d3de4
   title: CAN FD command path through a zone gateway under uplink load, with a same-slice control
   hypothesis:
     id: can-uplink
