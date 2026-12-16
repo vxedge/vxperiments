@@ -13,6 +13,11 @@ than a repo tag.
 
 ### Added
 
+- `results/exp-019-repro-2026-12-16`: exp-019's first live run, on vxedge 0.36.0 and vxagents 0.3.0 release builds,
+  35 trials, lock checked. PASS: with the uplink loaded to 1.2x its rate by infotainment traffic, the CAN command's
+  median p99 is 105.7 µs against 111.9 µs idle, with no loss; the same load on its own slice raises it to about
+  50 ms. A load outside the run disturbed repetition 1, which the summary reports and keeps.
+
 - exp-019 0.1.0: a CAN FD command through a zone gateway, under uplink load. A probe on the uplink side
   sends `WindowCommand` through the front-left zone controller's gateway to a door ECU that echoes it as
   `WindowStatus`, at 200 a second, while infotainment load sweeps 0 to 1.2x the shaped uplink. Two control
