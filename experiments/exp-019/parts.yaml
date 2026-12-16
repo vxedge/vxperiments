@@ -9,8 +9,9 @@ parts:
     kind: container
     digest: sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c
     target_ids: zone-fn
-  - ref: localhost/vxedge/vxcangw:dev
+  - ref: ghcr.io/vxedge/parts/zone/linux/middleware/vxcangw
     kind: container
+    digest: sha256:cf5290bfbf8343f919334b4170946cd9410366809248f2a852877b07e319c375
     target_ids: door-fn
     run:
       args: [echo, --interface, can0, --request, 'WindowCommand=0x100:std:fd:64',
