@@ -74,6 +74,8 @@ than a repo tag.
 
 ### Changed
 
+- The vehicles that start a Kuksa databroker (`vx-reference-sedan-01` to `-03`, `vx-vehicle-03` and `-04`) run 0.7.2
+  (was 0.7.1). The published packages `exp-015` to `exp-018` and their results keep the version they were run with.
 - `vx-reference-sedan-03` runs vxvhal 0.3.1 (was 0.1.1). Its default mapping adds one writable property, the
   driver's temperature (`HVAC_TEMPERATURE_SET`, 16 to 28 °C), so the AAOS guest can now write to the vehicle.
 - `README.md` lists exp-014's ring, exp-016 and exp-018 in the results index, and no longer names a notebook
