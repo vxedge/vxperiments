@@ -8,7 +8,8 @@ its own configuration, and the next fault follows once the app's supervision is 
 
 Times are from the signal (CLOCK_MONOTONIC here) to the launch manager's own log lines, whose third
 column is the same clock in units of 0.1 ms. So a value's resolution is 0.1 ms, and it includes the
-signal's delivery. `hang` is dominated by the configured supervision window and tolerance.
+signal's delivery. `hang` is dominated by the configured supervision window and tolerance, and is
+timed to the fallback: S-CORE 1.0.0 does not always log the app's termination before it.
 
 Usage: lifecycle-faults.py IMAGE CPUS N_CRASH N_HANG OUT.csv [CONDITION]
 """
@@ -72,8 +73,12 @@ try:
         pid, i0 = warn_pid(), len(events)
         t = time.monotonic_ns() / 1e6
         os.kill(pid, signal.SIGKILL if kind == "crash" else signal.SIGUSR1)
-        d, td = wait("detected", i0, 15)
-        f, tf = wait("fallback", d, 5)
+        if kind == "crash":
+            d, td = wait("detected", i0, 15)
+            f, tf = wait("fallback", d, 5)
+        else:  # a hang is answered by the fallback; S-CORE 1.0.0 does not always log a termination first
+            f, tf = wait("fallback", i0, 15)
+            td = next((e[1] for e in events[i0:f] if e[0] == "detected"), float("nan"))
         r, tr = wait("ready", f, 10)
         i, to = wait("ok", r, 10)
         rows.append([cond, kind, n, round(td - t, 1), round(tf - t, 1), round(tr - t, 1), round(to - t, 1)])
