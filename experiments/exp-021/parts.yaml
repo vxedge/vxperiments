@@ -1,0 +1,6 @@
+kind: baseline
+id: bl-exp-021
+parts:
+  - ref: ghcr.io/vxedge/parts/agent/probe/app/vxprobe:0.1.1
+    digest: sha256:b3f22650146dcae004589d311fcd8f231bd2e058f8cb50a7d2a766519210fd6d
+    target_ids: [fn-cab, fn-hpc]

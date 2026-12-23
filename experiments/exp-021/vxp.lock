@@ -1,0 +1,21 @@
+schema: vxp-lock/1
+package:
+  id: vxedge/exp-021
+  version: 0.1.0
+locked_with: 0.36.0
+files:
+  README.md: sha256:c4d60c5760fa7145ab99e645d352ec86b8bbec609cfbd777f4644ba2d87775ca
+  main.yaml: sha256:2ad20d994578bb6378d37538a42485824d1ee5d657dce164cb333c82833ae719
+  parts.yaml: sha256:e2b438bef1b161a0841c4e4b13bbb4fb437daccc63829c370ed53d1c8d8057fd
+  tools/speed.py: sha256:5d8595a85b3c22c00689f76129019e8405b5809bf332db5de99e149995b18c70
+  vehicle.yaml: sha256:f878a3324bde3127c6e747e685d30c385581110aff4c219018ffb7705d78d5c6
+  vxp.yaml: sha256:1edc477aff01352b17fc1086f8c21dd2daca0c8ebdbbd8df010a323c8c2f37a5
+parts: []
+images:
+- ref: ghcr.io/eclipse-kuksa/kuksa-databroker
+  digest: sha256:529d8c6d3cc223362667672978bcb8f92c4d356b25aedd336e7a2e004d7279bd
+- ref: ghcr.io/vxedge/parts/agent/probe/app/vxprobe:0.1.1
+  digest: sha256:b3f22650146dcae004589d311fcd8f231bd2e058f8cb50a7d2a766519210fd6d
+- ref: ghcr.io/vxedge/parts/svc/signal/app/kuksa-v2-client:0.1.0
+  digest: sha256:aed1c8d13ff7a421d3bd0907956cf1934b954bc0698fef8a84daa1e0dc890aaa
+vendored: []

@@ -1,0 +1,11 @@
+schema: vxp/1
+id: vxedge/exp-021
+version: 0.1.0
+entry: main.yaml
+title: Onboard producer conformance for a Vehicle.Speed subscription
+license: Apache-2.0
+authors: [{ org: vxedge }]
+requires:
+  vxedge: ">=0.36.0"
+  gpu: none
+  backends: [container]

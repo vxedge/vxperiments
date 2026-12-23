@@ -1,0 +1,27 @@
+kind: vehicle
+id: speed-observer
+class: road
+subtype: car
+zones:
+  cabin: {}
+  central: {}
+devices:
+  cabin1: { role: ecu, zone: cabin, backend: container }
+  hpc1: { role: hpc, zone: central, backend: container }
+functions:
+  fn-cab: { deployed_on: cabin1 }
+  fn-hpc: { deployed_on: hpc1 }
+links:
+  - id: link-cab
+    endpoints: [{ node: cabin1, port: eth0, ip: 10.100.0.13/24 }]
+    slice: adas
+  - id: link-hpc
+    endpoints: [{ node: hpc1, port: eth0, ip: 10.100.0.50/24 }]
+    slice: adas
+signal_plane:
+  kuksa:
+    image:
+      url: ghcr.io/eclipse-kuksa/kuksa-databroker@sha256:529d8c6d3cc223362667672978bcb8f92c4d356b25aedd336e7a2e004d7279bd
+      kind: container
+    on: hpc1
+    config: { listen: "0.0.0.0:55555" }

@@ -142,3 +142,15 @@ packages:
   folder: experiments/exp-019
   registry: ghcr.io/vxedge/experiments/exp-019:0.1.0
   frozen_campaign: null
+- alias: exp-021
+  id: vxedge/exp-021
+  version: 0.1.0
+  digest: sha256:5e89343d377ab5a7ace270364caf32ebca0170eda0b61fe46a531380ad0bb407
+  title: Onboard producer conformance for a Vehicle.Speed subscription
+  hypothesis:
+    id: speed-order
+    statement: The onboard producer preserves each Vehicle.Speed subscription value once and in order,
+      including the initial snapshot.
+  folder: experiments/exp-021
+  registry: ghcr.io/vxedge/experiments/exp-021:0.1.0
+  frozen_campaign: null
