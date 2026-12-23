@@ -13,7 +13,7 @@ here=$(cd "$(dirname "$0")" && pwd); addr=10.89.0.30; net=(--network score-sovd)
 STACK=${STACK:-8-11} SENDER=${SENDER:-12-13} CLIENT=${CLIENT:-14-15}
 res="$out/bridge-$(date +%H%M%S).jsonl"; echo "results: $res"
 
-py() { podman run --rm "${net[@]}" --cpuset-cpus "$CLIENT" -v "$here:/t:ro" --entrypoint python3 "$client" -I /t/kuksalat.py "$@"; }
+py() { podman run --rm "${net[@]}" --cpuset-cpus "$CLIENT" -v "$here:/t:ro" --entrypoint python3 "$client" -I /t/kuksalat.py "$@" 2>/dev/null || true; }
 # The CPU time of every process in the container, in clock ticks (100 per second).
 ticks() { podman exec exp020-broker sh -c 'cat /proc/[0-9]*/stat' 2>/dev/null | awk -v n="$1" '$2=="("n")" {s+=$14+$15} END {print s+0}'; }
 host_ticks() { awk '{print $14+$15}' "/proc/$(podman inspect -f '{{.State.Pid}}' exp020-broker)/stat"; }
@@ -29,6 +29,9 @@ start() {
   sleep 3
 }
 cpu() { if [ "$1" = bridge ]; then ticks databroker-mw-c; else host_ticks; fi; }
+# Stop and wait until it is gone. On hosts whose AppArmor profile for pasta refuses podman's SIGTERM,
+# podman stop reports an error while it tears the network down, though the container is removed.
+halt() { podman stop -t 2 "$1" >/dev/null 2>&1 || true; while podman container exists "$1"; do sleep 0.2; done; }
 pct() { awk -v a="$1" -v b="$2" -v s="$3" -v e="$4" 'BEGIN {printf "%.1f", (b-a)*1e9/(e-s)}'; }
 
 for r in $(seq 1 "$reps"); do
@@ -48,12 +51,11 @@ for r in $(seq 1 "$reps"); do
       py act $addr:55555 Vehicle.ADAS.CruiseControl.TargetSpeed 88; sleep 1
       podman exec exp020-broker grep target_speed /tmp/app.log || echo "actuation not received"
     fi
-    podman stop -t 2 exp020-pub >/dev/null 2>&1 || true
-    podman stop -t 2 exp020-broker >/dev/null; sleep 1
+    halt exp020-pub; halt exp020-broker; sleep 1
   done
 done
 for k in bridge grpc; do
   start "$k" noapp; c0=$(cpu "$k") t0=$(date +%s%N); sleep 10; c1=$(cpu "$k") t1=$(date +%s%N)
   echo "{\"sender\": \"none\", \"broker\": \"$k\", \"broker_cpu_pct\": $(pct "$c0" "$c1" "$t0" "$t1")}" | tee -a "$res"
-  podman stop -t 2 exp020-broker >/dev/null; sleep 1
+  halt exp020-broker; sleep 1
 done
