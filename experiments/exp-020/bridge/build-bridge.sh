@@ -6,7 +6,7 @@
 # Leaves WORK_DIR/run (upstream) and WORK_DIR/run-patched, each holding databroker-mw-com, score-app
 # and the configurations of this folder, ready for tools/bridge-campaign.sh.
 # Needs git, curl, a Rust toolchain and a C++ compiler; Bazel is downloaded and checked here.
-# Takes about an hour on 16 cores and some 13 GB in WORK_DIR.
+# Takes about 25 minutes on 16 cores and some 13 GB in WORK_DIR.
 set -euo pipefail
 W=$(mkdir -p "$1" && cd "$1" && pwd); here=$(cd "$(dirname "$0")" && pwd)
 JOBS=${JOBS:-16}

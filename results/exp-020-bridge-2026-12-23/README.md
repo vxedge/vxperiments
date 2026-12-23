@@ -1,7 +1,7 @@
 # exp-020: the KUKSA mw::com bridge, 2026-12-23
 
 The bridge runs of [`exp-020-explore-2026-12-12`](../exp-020-explore-2026-12-12/README.md) repeated
-on a quiet host: `vxhost` held a quiet lock, and no CI job ran. Exploratory, as before: rootless
+on a quiet host: no other timed work or CI job ran beside it. Exploratory, as before: rootless
 containers on one host, not a vehicle, not in `FACTS.md`.
 
 Built with `experiments/exp-020/bridge/build-bridge.sh` from the same pinned sources as before:
@@ -33,9 +33,3 @@ order alternating. Median over repetitions (min-max):
 - With no S-CORE app running, both builds' brokers were idle (0.0 %).
 
 These supersede `bridge-sleep-patch-noisy.jsonl` of 2026-12-12, whose latencies were disturbed.
-
-## On this host
-
-`tools/bridge-campaign.sh` now tolerates an error from `podman stop`: the host's AppArmor profile
-for `pasta` refuses podman's SIGTERM when it tears the network down, and podman reports `rootless
-netns: kill network process: permission denied`, although it removes the container.

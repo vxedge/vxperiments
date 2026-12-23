@@ -43,8 +43,7 @@ From the signal to the fallback run target being active, median (min-max) in ms:
 | hang (heartbeat stops) | idle | 10 | 2557 (2363-2751) | 2606 (2354-2835) |
 | hang (heartbeat stops) | loaded | 10 | 2459 (2232-2720) | 2568 (2317-2739) |
 
-## Not repeated
+## Not covered here
 
-The KUKSA bridge. It does not use the S-CORE platform archives, and S-CORE 1.0.0 pins the same
-communication release, v0.7.0, that it was built against, so the 2026-12-12 bridge figures still
-apply. The rerun of its sleep patch on a quiet host is still open.
+The KUKSA bridge, which does not use the S-CORE platform archives. Its rerun is in
+[`exp-020-bridge-2026-12-23`](../exp-020-bridge-2026-12-23/README.md).

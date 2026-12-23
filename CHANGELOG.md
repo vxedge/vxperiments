@@ -11,6 +11,12 @@ than a repo tag.
 
 ## [Unreleased]
 
+### Added
+
+- exp-020, an exploration of Eclipse S-CORE with OpenSOVD and KUKSA, not yet a package: its tools, and three
+  result folders (`exp-020-explore-2026-12-12`, `exp-020-score-1.0.0-2026-12-23`, `exp-020-bridge-2026-12-23`).
+  Rootless containers on one host, no hypothesis declared, no verdict, and no figure in `FACTS.md`.
+
 ## [0.3.0] - 2026-12-24
 
 Four packages join the catalogue: exp-018 (DDS, SOME/IP and CAN-signal traffic beside the ADAS slice), exp-019 (a CAN FD
