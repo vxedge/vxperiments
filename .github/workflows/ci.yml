@@ -125,6 +125,9 @@ jobs:
             base=(--base "$RUNNER_TEMP/published.yaml")
           fi
           scripts/packages.py catalog --check "${base[@]}"
+      - name: Check speed producer verdicts on synthetic archives
+        working-directory: vxperiments
+        run: python3 -B scripts/test_onboard_verdict.py
       - name: Verdict parity
         # vxedge's verdict engine, judging each package's criteria, must give the published
         # verdict on every full published dataset that holds samples. The archives come from the
