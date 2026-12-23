@@ -19,6 +19,7 @@ jobs:
           set -euo pipefail
           shellcheck -S warning scripts/*.sh
           python3 -m py_compile scripts/*.py
+          python3 -B scripts/test_onboard.py
 
   # Every experiment workspace must satisfy the same checks `vxedge experiment up` runs before
   # provisioning: cross-file joins *and* model invariants. A workspace that validates only on

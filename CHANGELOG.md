@@ -13,6 +13,9 @@ than a repo tag.
 
 ### Added
 
+- Add `exp-021` 0.1.0, an onboard Vehicle.Speed producer with an isolated
+  subscription control and offline input checks. No vehicle result is claimed.
+
 - Verdict parity reads Zenodo version 2026-12 ([10.5281/zenodo.25301643](https://doi.org/10.5281/zenodo.25301643))
   and checks three more campaigns: `exp-014-repro-2026-11-13`, `exp-018-repro-2026-11-13` and
   `exp-019-repro-2026-12-16`. All 19 datasets give their published verdicts with vxedge 0.36.0. exp-010's

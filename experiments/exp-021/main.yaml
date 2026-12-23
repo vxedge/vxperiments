@@ -1,0 +1,46 @@
+kind: experiment
+id: exp-021
+vehicles: [speed-observer]
+baseline: bl-exp-021
+network:
+  slices:
+    - { id: adas, mode: vlan, vlan: 100 }
+services:
+  telemetry:
+    id: telemetry-01
+    type: telemetry
+    image: { url: local/vxtelemetry:host-process, kind: container }
+    config: { interval_s: 2, duration_s: 60 }
+hypothesis:
+  id: speed-order
+  statement: The onboard producer preserves each Vehicle.Speed subscription value once and in order, including the initial snapshot.
+campaign:
+  duration_s: 120
+  repetitions: 5
+  profiles:
+    quick: { repetitions: 1 }
+    repro: { repetitions: 5 }
+
+# Inject only into the isolated virtual broker. The producer only reads the subscription.
+checks:
+  tools:
+    kv2: { image: ghcr.io/vxedge/parts/svc/signal/app/kuksa-v2-client:0.1.0@sha256:aed1c8d13ff7a421d3bd0907956cf1934b954bc0698fef8a84daa1e0dc890aaa, args: [--server, "10.100.0.50:55555"] }
+    producer: { image: ghcr.io/vxedge/parts/svc/signal/app/kuksa-v2-client:0.1.0@sha256:aed1c8d13ff7a421d3bd0907956cf1934b954bc0698fef8a84daa1e0dc890aaa, entrypoint: [python3, -I, /vx/tools/speed.py] }
+  steps:
+    - { id: seed, tool: kv2, on: cabin1, args: [publish, Vehicle.Speed, "0.0"] }
+    - { id: speed, tool: kv2, on: hpc1, args: [subscribe, Vehicle.Speed, --count, "3", --timeout-s, "30"], background: true, ready: { op: update, result: ok, path: Vehicle.Speed, value: 0.0 } }
+    - { id: rise, tool: kv2, on: cabin1, args: [publish, Vehicle.Speed, "37.5"] }
+    - { id: fall, tool: kv2, on: cabin1, args: [publish, Vehicle.Speed, "12.5"] }
+    - { wait: speed, timeout_s: 40 }
+    - { id: observations, tool: producer, on: hpc1, args: ["3", /vx/checks/speed.log], files: { /vx/tools/speed.py: tools/speed.py } }
+  cases:
+    - { id: seeded, step: seed, where: { op: publish }, field: result, equals: ok }
+    - { id: rising, step: rise, where: { op: publish }, field: result, equals: ok }
+    - { id: falling, step: fall, where: { op: publish }, field: result, equals: ok }
+    - { id: delivered, step: speed, where: { op: update, path: Vehicle.Speed, result: ok }, field: value, sequence: [0.0, 37.5, 12.5] }
+    - { id: ordered, step: observations, where: { op: sample }, field: seq, sequence: [0, 1, 2] }
+    - { id: preserved, step: observations, where: { op: sample }, field: value, sequence: [0.0, 37.5, 12.5] }
+    - { id: complete, step: observations, where: { op: complete, count: 3 }, count: 1 }
+criteria:
+  - id: speed-order
+    cases: [seeded, rising, falling, delivered, ordered, preserved, complete]
