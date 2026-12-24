@@ -16,6 +16,8 @@ than a repo tag.
 - exp-024 measures Vehicle.Speed queue and delivery delays in paired
   bench archives. Includes a synthetic control and negative verdict tests.
   No physical result is reported.
+- `results/exp-020-bridge-receive-2026-12-24`: the KUKSA `mw::com` bridge with a trial patch that waits for
+  S-CORE's receive notification instead of polling. Exploratory, with no figure in `FACTS.md`.
 
 - exp-020, an exploration of Eclipse S-CORE with OpenSOVD and KUKSA, not yet a package: its tools, and three
   result folders (`exp-020-explore-2026-12-12`, `exp-020-score-1.0.0-2026-12-23`, `exp-020-bridge-2026-12-23`).

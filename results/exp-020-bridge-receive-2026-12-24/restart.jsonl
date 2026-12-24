@@ -1,0 +1,6 @@
+{"build": "upstream", "app": "started after the bridge", "latency": {"count": 300, "min_us": 110.5, "p50_us": 133.9, "p90_us": 158.5, "p99_us": 203.6, "max_us": 286.8}}
+{"build": "receive", "app": "started after the bridge", "latency": {"count": 300, "min_us": 138.3, "p50_us": 162.6, "p90_us": 186.2, "p99_us": 242.9, "max_us": 1676.4}}
+{"build": "upstream", "app": "SIGKILL and restarted", "latency": {"count": 300, "min_us": 93.3, "p50_us": 122.7, "p90_us": 139.4, "p99_us": 191.5, "max_us": 1590.4}}
+{"build": "receive", "app": "SIGKILL and restarted", "latency": {"count": 300, "min_us": 130.2, "p50_us": 159.6, "p90_us": 179.9, "p99_us": 281.0, "max_us": 589.6}}
+{"build": "upstream", "app": "SIGTERM and restarted", "latency": {"count": 300, "min_us": 98.7, "p50_us": 124.7, "p90_us": 147.6, "p99_us": 263.1, "max_us": 1186.1}}
+{"build": "receive", "app": "SIGTERM and restarted", "latency": {"count": 300, "min_us": 129.9, "p50_us": 160.4, "p90_us": 183.2, "p99_us": 263.8, "max_us": 2706.8}}
