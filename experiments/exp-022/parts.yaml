@@ -1,0 +1,12 @@
+kind: baseline
+id: bl-exp-022
+
+# Local refs: the agents run as host processes, as in exp-001. A local ref needs no digest; it is
+# content-hashed into the results archive.
+parts:
+  - ref: local/vxprobe:host-process
+    target_ids: adas-probe
+  - ref: local/vxtraffic:host-process
+    target_ids: infot-load-fn
+  - ref: local/vxtraffic:host-process
+    target_ids: adas-load-fn

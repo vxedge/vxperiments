@@ -1,0 +1,25 @@
+kind: vehicle
+id: vx-h1-control-vehicle
+class: road
+subtype: car
+
+# exp-001's two zones, plus one load device on the ADAS slice. Only one load device sends in any
+# trial.
+zones:
+  front-left: {}
+  rear-left: {}
+
+devices:
+  node-adas-probe-01: { role: zone-controller, zone: front-left, backend: container }
+  node-infot-load-01: { role: zone-controller, zone: rear-left,  backend: container }
+  node-adas-load-01:  { role: zone-controller, zone: rear-left,  backend: container }
+
+functions:
+  adas-probe:    { deployed_on: node-adas-probe-01 }
+  infot-load-fn: { deployed_on: node-infot-load-01 }
+  adas-load-fn:  { deployed_on: node-adas-load-01 }
+
+links:
+  - { id: trunk-adas,      endpoints: [{ node: node-adas-probe-01, port: eth0, ip: 10.101.0.2/24 }],  slice: adas }
+  - { id: trunk-infot,     endpoints: [{ node: node-infot-load-01, port: eth0, ip: 10.103.0.2/24 }],  slice: infotainment }
+  - { id: trunk-adas-load, endpoints: [{ node: node-adas-load-01,  port: eth0, ip: 10.101.0.21/24 }], slice: adas }

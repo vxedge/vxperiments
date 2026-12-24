@@ -54,6 +54,7 @@ summaries stay in git.
 | `exp-017` | [`experiments/exp-017`](experiments/exp-017) | VSS scenarios on the signal plane, a functional suite |
 | `exp-018` | [`experiments/exp-018`](experiments/exp-018) | DDS, SOME/IP and CAN-signal traffic against the ADAS slice |
 | `exp-021` | [`experiments/exp-021`](experiments/exp-021) | Read-only onboard speed producer and isolated subscription control |
+| `exp-022` | [`experiments/exp-022`](experiments/exp-022) | H1 with a same-slice control; no result yet |
 
 [`catalog.yaml`](catalog.yaml) lists each package's id, version, package digest, hypothesis,
 registry reference and frozen campaign. Each package's README says what it measures, what its

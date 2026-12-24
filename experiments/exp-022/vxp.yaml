@@ -1,0 +1,12 @@
+# Package descriptor for exp-022 (H1's control): packaging only.
+schema: vxp/1
+id: vxedge/exp-022
+version: 0.1.0
+entry: main.yaml
+title: ADAS slice isolation with a same-slice control (H1 control)
+license: Apache-2.0
+authors: [{ org: vxedge }]
+requires:
+  vxedge: ">=0.15.1"
+  gpu: none
+  backends: [container]

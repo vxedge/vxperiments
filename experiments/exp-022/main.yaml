@@ -1,0 +1,89 @@
+kind: experiment
+id: exp-022
+
+# H1's control. exp-001 shows that infotainment load on its own slice leaves the ADAS tail near
+# idle; it does not show what the same load does without that separation. Here one variable changes
+# at a fixed load: the slice that carries it. If the ADAS tail stays flat only when the load is on
+# the other slice, the slice classes do the work, not spare capacity on the host.
+vehicles: [vx-h1-control-vehicle]
+baseline: bl-exp-022
+
+# exp-001's slices and uplink, unchanged.
+network:
+  defaults:
+    bandwidth: 500000000        # 500 mbit root rate at the shared uplink bottleneck
+  slices:
+    - id: adas
+      mode: vlan
+      vlan: 101
+      qos: { min_rate_mbps: 100, max_rate_mbps: 200, priority: 1 }
+    - id: infotainment
+      mode: vlan
+      vlan: 103
+      qos: { min_rate_mbps: 0, max_rate_mbps: 400, priority: 5 }
+
+traffic_profiles:
+  infotainment-load: { source: node-infot-load-01, target: internet, bandwidth_mbps: 0, payload_bytes: 1200 }
+  adas-load:         { source: node-adas-load-01,  target: internet, bandwidth_mbps: 0, payload_bytes: 1200 }
+
+results:
+  artifact_dir: results/exp-022
+  upload: false
+
+hypothesis:
+  id: H1-control
+  statement: "At 1.2x the uplink rate, load on the infotainment slice keeps ADAS p99 within 2x of idle, and the same load on the ADAS slice does not."
+
+parameters:
+  info_mbps: { type: integer, unit: Mbit/s, default: 0, min: 0, max: 1000,
+               binds: "traffic_profiles[infotainment-load].bandwidth_mbps" }
+  adas_mbps: { type: integer, unit: Mbit/s, default: 0, min: 0, max: 1000,
+               binds: "traffic_profiles[adas-load].bandwidth_mbps" }
+
+measurements:
+  ctl-rtt: { kind: rtt-probe, from: node-adas-probe-01, to: internet, slice: adas, rate_pps: 1000 }
+
+services:
+  telemetry:
+    id: telemetry-01
+    type: telemetry
+    image: { url: local/vxtelemetry:host-process, kind: container }
+    config: { interval_s: 2, duration_s: 60 }
+
+metrics:
+  - { id: p99, kind: gauge, unit: s, entity: measurements/ctl-rtt, series: vxprobe_rtt_seconds,
+      labels: { quantile: "0.99" } }
+  - { id: lost, kind: counter, unit: "1", entity: measurements/ctl-rtt, series: vxprobe_lost_total }
+  - { id: sent, kind: counter, unit: "1", entity: measurements/ctl-rtt, series: vxprobe_sent_total }
+  - { id: loss_pct, kind: gauge, unit: "%", entity: measurements/ctl-rtt, ratio: [lost, sent],
+      factor: 100 }
+
+# `separate` is exp-001's H1 rule. `control` is the opposite outcome for the same offered load on
+# the ADAS slice itself: p99 beyond the bound that `separate` must stay within.
+criteria:
+  - id: separate
+    all:
+      - { id: separate-p99, op: le, lhs: { metric: p99, aggregate: median, select: { arm: other600 } },
+          rhs: { metric: p99, aggregate: median, select: { arm: idle }, factor: 2.0 } }
+      - { id: separate-loss, op: le, lhs: { metric: loss_pct, aggregate: median, select: { arm: other600 } },
+          rhs: { metric: loss_pct, aggregate: median, select: { arm: idle }, offset: 0.5 } }
+  - id: control
+    all:
+      - { id: control-p99, op: gt, lhs: { metric: p99, aggregate: median, select: { arm: same600 } },
+          rhs: { metric: p99, aggregate: median, select: { arm: idle }, factor: 2.0 } }
+
+# exp-001's repetitions and windows. `same100` is within the ADAS slice's 200 Mbit/s ceiling, so it
+# separates sharing a slice from overloading it. `quick` checks the pipeline only and is never
+# reported.
+campaign:
+  arms:
+    idle:     { info_mbps: 0,   adas_mbps: 0 }
+    other600: { info_mbps: 600, adas_mbps: 0 }
+    same100:  { info_mbps: 0,   adas_mbps: 100 }
+    same600:  { info_mbps: 0,   adas_mbps: 600 }
+  repetitions: 5
+  warmup_s: 10
+  duration_s: 60
+  profiles:
+    quick: { repetitions: 1, warmup_s: 3, duration_s: 12 }
+    repro: { repetitions: 5 }
