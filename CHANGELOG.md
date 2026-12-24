@@ -11,6 +11,15 @@ than a repo tag.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+Four packages join the catalogue: exp-018 (DDS, SOME/IP and CAN-signal traffic beside the ADAS slice), exp-019 (a CAN FD
+command through a zone gateway), exp-021 (an onboard speed producer, no vehicle result yet) and exp-022 (H1 with a
+same-slice control). exp-014 gains a ring harness. Live campaigns of exp-010, exp-014, exp-018, exp-019 and exp-022, and
+release-build reruns of H1 and H3, all pass. The bash runners and the analysis notebooks are gone: vxedge runs every
+campaign and judges its criteria. They stay at the `v0.2.1` tag. The ten packages of 0.2.1 all have new versions; only
+exp-014's experiment changed.
+
 ### Added
 
 - `results/exp-001-repro-2026-12-24`, `results/exp-002b-repro-2026-12-24` and `results/exp-022-repro-2026-12-24`: H1, H3 and
@@ -18,17 +27,11 @@ than a repo tag.
   is 0.99x of idle. The control raises p99 from 61.7 µs to 4.2 ms with the load on the probe's own slice. H3's `machine`
   criterion passes for the first time, by 1.4 µs against a 1 µs bound. The archives are not deposited yet.
 
-- Add `exp-022` 0.1.0, H1 with a control: the same load on the infotainment slice and on the probe's own
-  ADAS slice. No result is claimed.
+- `exp-022` 0.1.0: H1 with a control: the same load on the infotainment slice and on the probe's own
+  ADAS slice.
 
-- Add `exp-021` 0.1.0, an onboard Vehicle.Speed producer with an isolated
+- `exp-021` 0.1.0: an onboard Vehicle.Speed producer with an isolated
   subscription control and offline input checks. No vehicle result is claimed.
-
-- Verdict parity reads Zenodo version 2026-12 ([10.5281/zenodo.25301643](https://doi.org/10.5281/zenodo.25301643))
-  and checks three more campaigns: `exp-014-repro-2026-11-13`, `exp-018-repro-2026-11-13` and
-  `exp-019-repro-2026-12-16`. All 19 datasets give their published verdicts with vxedge 0.36.0. exp-010's
-  2026-11-13 repro is in that version too, but stays out of the table: its H2 is judged against exp-001 as a
-  reference campaign, which the script does not supply.
 
 - `results/exp-019-repro-2026-12-16`: exp-019's first live run, on vxedge 0.36.0 and vxagents 0.3.0 release builds,
   35 trials, lock checked. PASS: with the uplink loaded to 1.2x its rate by infotainment traffic, the CAN command's
@@ -50,7 +53,7 @@ than a repo tag.
   vx-vehicle-04 beside vx-vehicle-02 in a slot of its own. Core 3 of 3 runs, 190 checks, 0 failed, with the fleet
   tools (`run_status`, `run_down`); traffic on exp-001-ws with its zones up, 12 checks, 0 failed.
 
-- exp-018 0.1.0 (X9.24): real in-vehicle protocol traffic against the ADAS slice. Four arms are
+- exp-018 0.1.0: real in-vehicle protocol traffic against the ADAS slice. Four arms are
   four baselines over one vehicle, picked by a parameter that binds `baseline` (vxedge 0.29.0):
   `idle`; `dds`, Cyclone DDS `ddsperf` publishing 1 KiB at 1 kHz to a subscriber; `someip`, a
   vsomeip client requesting every 10 ms from a service; and `can`, Eclipse Kuksa's CAN provider
@@ -58,18 +61,22 @@ than a repo tag.
   baseline's `run`; the probe measures the ADAS slice device to device, so both share the bridge
   and the host's CPU. Each loaded arm is judged against `idle` with exp-001's bound: median p99
   within 2x and loss within 0.5 points.
+
 - `results/exp-018-repro-2026-11-13`: exp-018's first live run, 20 trials on vxedge 0.29.0. All
   three arms pass: ADAS p99 is 53.4 to 55.7 µs under load against 53.7 µs idle, with no probe
   lost. Each load was checked running across the slice before the campaign.
+
 - exp-014 0.3.0: a ring harness beside the star and the daisy chain. Three `ring-*` devices take
   the shorter way round the chain's path closed back to the backbone (front-left and rear-left
   one hop, front-right two), with three arms and a `ring` criterion: the ring's farthest
   position sits below the chain's farthest by more than the star arms' spread (at least 1 µs),
   and still costs a hop over its front-left. The frozen 2026-08-05 campaign has no ring arms, so
   verdict parity now expects `hops=pass ring=inconclusive` for it.
+
 - `results/exp-014-repro-2026-11-13`: exp-014 0.3.0's live run on vxedge 0.27.0, `repro` profile,
   45 trials. Both criteria pass: each chain hop adds about 60 µs at p50, and the ring's
   front-right sits 60.0 µs below the chain's rear-left.
+
 - `results/exp-010-repro-2026-11-13`: exp-010's first live run as a package, `repro` profile,
   vxedge 0.27.0 with the digest-pinned 5G images. H2 passes: p99 growth from 0 to 600 Mbit/s is
   0.972x against a bound of 1.006x (1.10 times exp-001's 0.914x). All 25 trials are complete, the
@@ -77,93 +84,43 @@ than a repo tag.
   2026-10-30 repro read 1.00x. Absolute p99 is about 300 µs here, about 340 µs there; H2 compares
   growth.
 
-### Removed
-
-- `notebooks/` (`analyze_exp010.py`, `cold_start.py`, `check-exp010.sh`) and its CI step. exp-010
-  now runs live, and vxedge judges its H2 from the archives. The files stay at the `v0.2.1` tag,
-  and exp-005's and exp-010's links point there.
-
 ### Changed
 
-- The vehicles that start a Kuksa databroker (`vx-reference-sedan-01` to `-03`, `vx-vehicle-03` and `-04`) run 0.7.2
-  (was 0.7.1). The published packages `exp-015` to `exp-018` and their results keep the version they were run with.
-- `vx-reference-sedan-03` runs vxvhal 0.3.1 (was 0.1.1). Its default mapping adds one writable property, the
-  driver's temperature (`HVAC_TEMPERATURE_SET`, 16 to 28 °C), so the AAOS guest can now write to the vehicle.
-- `README.md` lists exp-014's ring, exp-016 and exp-018 in the results index, and no longer names a notebook
-  check. `README.md`, `AGENTS.md` and `results/README.md` name the Zenodo record alone for the raw archives.
-- vx-vehicle-04's attach adapter marks its guest with `vx.slot=$VX_SLOT`, so another vehicle can come up beside
-  it; the vehicle now needs vxedge 0.34.2.
-- CI validates every package with vxedge 0.32.0, which runs each run's uplink side in its own
-  namespace, `vxh<s>`. exp-002 and exp-002b 0.2.2: their READMEs note that a `from: host` probe now
-  sends from `vxh<s>` and reads about 1.7 µs lower at p50 than on 0.31.0 (36.6 against 38.3 µs on
-  exp-002's container arm), so reruns are compared with that offset in mind. Relocked; the
-  experiments are unchanged.
-- CI validates every package with vxedge 0.35.0.
-- CI validates every package with vxedge 0.33.0, which adds the fleet view (`vxedge runs status`,
-  `vxedge runs down`). No package changes: all eleven validate and keep their locks.
-- CI validates with vxedge 0.31.0. exp-016 0.2.2 requires it: vxedge 0.31.0 locks published check
-  tool images, so its lock now pins the `vxtraffic` image its checks run, and an earlier vxedge reads
-  the lock as stale.
-- exp-015 0.2.1 and exp-017 0.2.1 run the published vxparts part `svc/signal/app/kuksa-v2-client`
-  0.1.0, pinned by digest, as their kuksa.val.v2 test client, in place of `localhost/vxperiments/kv2:1`
-  built from each package's `tools/kv2`, which is removed. Both require vxedge 0.31.0, which locks
-  published check tool images: their locks now pin the client and the can-provider image, so a copy of
-  either package runs its checks on any host.
-- vxedge is described as a virtual vehicle with environmental parity, for packaged, measured SDV experiments;
-  5G slicing is one family of its measured cases. `README.md` and the `CITATION.cff` title, abstract and keywords use the
-  wording registered in `docs/FACTS.md` (`project.summary`, `project.description`). No identifier, API or
-  result changes.
+- Every package of 0.2.1 has a new version and lock. Except for exp-014, the experiments and their criteria are
+  unchanged:
+  - exp-001 0.2.1, exp-003 0.2.1 and exp-005 0.2.2: package docs without the removed runners.
+  - exp-002 0.2.2 and exp-002b 0.2.2: the same, and their READMEs note that from vxedge 0.32.0 a `from: host` probe
+    sends from the run's own namespace, `vxh<s>`, and reads about 1.7 µs lower at p50 than on 0.31.0 (36.6 against
+    38.3 µs on exp-002's container arm). Compare reruns with that offset in mind.
+  - exp-010 0.2.1: requires vxedge 0.27.0. Its lock pins the 5G core, RAN and database images by digest, where it
+    listed none.
+  - exp-015 0.2.1 and exp-017 0.2.1: require vxedge 0.31.0. They run the published vxparts part
+    `svc/signal/app/kuksa-v2-client` 0.1.0, pinned by digest, in place of an image built from each package's
+    `tools/kv2`, which is removed. Their checks run on any host.
+  - exp-016 0.2.2: requires vxedge 0.31.0, and its lock pins the `vxtraffic` image its checks run.
+- Verdict parity reads Zenodo version 2026-12 ([10.5281/zenodo.25301643](https://doi.org/10.5281/zenodo.25301643))
+  and checks three more campaigns: `exp-014-repro-2026-11-13`, `exp-018-repro-2026-11-13` and
+  `exp-019-repro-2026-12-16`. All 19 datasets give their published verdicts with vxedge 0.36.0. exp-010's
+  2026-11-13 repro is in that version too, but stays out of the table: its H2 is judged against exp-001 as a
+  reference campaign, which the script does not supply.
 - `results/exp-001/campaign.json` is the `vxarchive/2` record from Zenodo 2026-11-v2
   (`exp-001.tgz`), whose archive digests match the published archives. The `vxarchive/1` digests it
   held cannot be read by vxedge 0.26.0 or later, so exp-010's `--reference-workspace` needs this
   record with the published archives unpacked beside it.
-- CI validates the workspaces with vxedge 0.30.0, which reads only `vxp.yaml` packages and
-  `vxarchive/2` archives and pins the 5G images by digest.
-- exp-005 0.2.2 and exp-010 0.2.1 are locked with vxedge 0.27.0; exp-010 requires it. Its lock now pins the 5G core
-  (`ghcr.io/vxedge/parts/gw/5gc/os/open5gs:0.1.0`), RAN (`gw/ran/os/ueransim:0.1.0`, carrying
-  the vxprobe 0.2.3 release) and database (`mongo:7`) images by digest, which the 5G path runs
-  and an archive records in `image_digests`. Before this, its lock listed no image, because
-  vxedged started locally built images by bare name.
-- `README.md` and `AGENTS.md` describe the package-only repository: the packages and
-  `catalog.yaml`, how to validate, plan, run and judge a package with vxedge, how `results/`
-  relates to the Zenodo record (2026-11-v2), verdict parity, the exp-010 notebook exception, and the catalogue
-  release. `results/README.md` describes the frozen record as it is now.
-- `results/exp-001-measurements-2026-11-09` and `results/done-means-gate-2026-11-10` link the
-  runner, notebook and criteria they name at the `v0.2.1` tag. Their accounts are unchanged.
-- Package READMEs no longer give the removed runners' commands. The runners, notebooks and
-  `retired-6.1` manifests they cite as history link to the `v0.2.1` tag (or `v0.2.0`, for files
-  removed before it), and each package's `tools/README.md` points at its criteria and
-  `vxedge campaign verdict` / `vxedge results verdict` in place of `notebooks/`. `.vxpignore`,
-  which only kept the removed `scripts/` out, is deleted from exp-001, exp-002, exp-005, exp-010
-  and exp-014. Each changed package has a new version and lock, with vxedge 0.25.0; criteria and
-  experiment documents are unchanged, and all 16 parity datasets still give their published
-  verdicts:
-  - exp-001 0.2.1 (`sha256:fab4ab23d059…`): the bash-campaign and §6.1-status sections become
-    "Before the package", with the plan-equivalence record kept.
-  - exp-002 0.2.1 (`sha256:6a5453a17706…`).
-  - exp-002b 0.2.1 (`sha256:a379839b730b…`).
-  - exp-003 0.2.1 (`sha256:841a01da171a…`).
-  - exp-005 0.2.2 (`sha256:798dee378c2c…`): its README states vxedge 0.20.0, as `requires` does,
-    and describes the probe as the declared measurement.
-  - exp-010 0.2.1 (`sha256:d11665f6f5d6…`): its README states that the package has not run live
-    and that `notebooks/analyze_exp010.py` checks H2 until it has; "Sharing it" describes
-    `vxedge pkg pack` and the catalogue release.
-  - exp-014 0.2.1 (`sha256:9af423c231fc…`).
-  - exp-016 0.2.1 (`sha256:4bbb38ed12a4…`): its host preparation points at the published run's
-    README.
-- Verdict parity reads version 2026-11-v2 of the Zenodo record that holds the raw archives
-  ([10.5281/zenodo.24192950](https://doi.org/10.5281/zenodo.24192950)), in place of 2026-11
-  (10.5281/zenodo.23810053). Its `SHA256SUMS` is the published one, 25 archives, and the table
-  gains `exp-003-repro-2026-11-13`, whose archives a campaign wrote and named (`h4=pass`). All 16
-  datasets give their published verdicts with vxedge 0.25.0.
-- The parity table and checksums moved from `notebooks/criteria/` to `scripts/parity/`, and the
-  parity check compares the engine with the published verdicts.
-- CI's `runners` job is now `static` ("scripts + exp-010 notebook"): shellcheck over
-  `scripts/*.sh` and `notebooks/*.sh`, a compile of the Python scripts, and
-  `notebooks/check-exp010.sh`, which downloads exp-010 and exp-001 from the pinned record, runs
-  `notebooks/analyze_exp010.py`, and requires the published `results/exp-010/` summary and its H2
-  verdict. exp-010's archives hold probe summaries, not samples, so the verdict engine cannot judge
-  them; the notebook stays until exp-010 runs live (`notebooks/README.md`).
+- The vehicles that start a Kuksa databroker (`vx-reference-sedan-01` to `-03`, `vx-vehicle-03` and `-04`) run 0.7.2
+  (was 0.7.1). The published packages `exp-015` to `exp-018` and their results keep the version they were run with.
+- `vx-reference-sedan-03` runs vxvhal 0.3.1 (was 0.1.1). Its default mapping adds one writable property, the
+  driver's temperature (`HVAC_TEMPERATURE_SET`, 16 to 28 °C), so the AAOS guest can now write to the vehicle.
+- vx-vehicle-04's attach adapter marks its guest with `vx.slot=$VX_SLOT`, so another vehicle can come up beside
+  it; the vehicle now needs vxedge 0.34.2.
+- CI and the release workflow run vxedge 0.36.0.
+- `README.md`, `AGENTS.md` and `results/README.md` describe the package-only repository, list every package, and name
+  the Zenodo record alone for the raw archives.
+- vxedge is described as a virtual vehicle with environmental parity, for packaged, measured SDV experiments;
+  5G slicing is one family of its measured cases. `README.md` and the `CITATION.cff` title, abstract and keywords use the
+  wording registered in `docs/FACTS.md` (`project.summary`, `project.description`). No identifier, API or
+  result changes.
+- The parity table and checksums moved from `notebooks/criteria/` to `scripts/parity/`.
 
 ### Removed
 
@@ -171,12 +128,9 @@ than a repo tag.
   exp-005, exp-010 and exp-014, each with its vendored `scripts/lib/`; the canonical
   `scripts/lib/` (`check-runners.sh`, `freshness.sh`, `host_pinning.sh`, `results_dir.sh`);
   `scripts/run-smoke.sh` and `scripts/calibrate-exp-010-noise-floor.sh`. Each experiment's
-  package campaign replaces them. Package contents and digests are unchanged: `.vxpignore` already
-  kept `scripts/` out.
-- The analysis notebooks: `analyze_exp001.py`, `analyze_exp002.py`, `analyze_exp002b.py`,
-  `analyze_exp003.py`, `analyze_exp005.py`, `analyze_exp014.py`, `analyze_noise_floor.py` and
-  `compare_exp001_paths.py`. Each package's `main.yaml` holds its acceptance rule.
-  `analyze_exp010.py` and the `cold_start.py` it imports stay.
+  package campaign replaces them.
+- `notebooks/`: every analysis notebook, with the exp-010 check in CI. Each package's `main.yaml` holds its acceptance
+  rule, and vxedge judges it.
 - `experiments/retired-6.1/`, the §6.1 manifests, and CI's check that vxedge refuses them.
 
 ## [0.2.1] - 2026-11-13
