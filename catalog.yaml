@@ -154,3 +154,15 @@ packages:
   folder: experiments/exp-021
   registry: ghcr.io/vxedge/experiments/exp-021:0.1.0
   frozen_campaign: null
+- alias: exp-022
+  id: vxedge/exp-022
+  version: 0.1.0
+  digest: sha256:f67296f43791e440df43c44ae97db908567d8076d596bd0b10162f4245e705f7
+  title: ADAS slice isolation with a same-slice control (H1 control)
+  hypothesis:
+    id: H1-control
+    statement: At 1.2x the uplink rate, load on the infotainment slice keeps ADAS p99 within 2x of idle,
+      and the same load on the ADAS slice does not.
+  folder: experiments/exp-022
+  registry: ghcr.io/vxedge/experiments/exp-022:0.1.0
+  frozen_campaign: null

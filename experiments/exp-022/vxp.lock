@@ -1,0 +1,17 @@
+schema: vxp-lock/1
+package:
+  id: vxedge/exp-022
+  version: 0.1.0
+locked_with: 0.36.0
+files:
+  README.md: sha256:4f5d57a173121af5a9ee522318789b7d6053ffed492dac69b7ee9f58f2d2e3d2
+  assets/README.md: sha256:d8055764bc6fa3075c9e5bfa9569f218a854f758c4b3e7d3d95cf618be4e5e2e
+  main.yaml: sha256:e8339b8a35fe6adcfccca40f7a28dab98a6ba5f15ebbb75b462da907ea5d2ae9
+  parts.yaml: sha256:fd1feb650c36e988711da3ec822af0c26db1c864b6312928c9d9abc33de58416
+  parts/README.md: sha256:9a9d1a5e197901e7467d345bcd525b5f2c5a2fa1677bfe5fc9e04851e2142c79
+  tools/README.md: sha256:58efc9200ac2427e510a844d6cafa5d40e8d32bf4fe29aa42fdb9734ac9c1ba9
+  vehicle.yaml: sha256:f2111dbb970a2fadf7819861e7349f214b70db1112f59a905296c56665d93c5e
+  vxp.yaml: sha256:0c84bdb4f9cf910dc443ae0ea41044469ac62f1a9a86912455de2dbc415858ab
+parts: []
+images: []
+vendored: []

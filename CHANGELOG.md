@@ -13,6 +13,9 @@ than a repo tag.
 
 ### Added
 
+- Add `exp-022` 0.1.0, H1 with a control: the same load on the infotainment slice and on the probe's own
+  ADAS slice. No result is claimed.
+
 - Add `exp-021` 0.1.0, an onboard Vehicle.Speed producer with an isolated
   subscription control and offline input checks. No vehicle result is claimed.
 
