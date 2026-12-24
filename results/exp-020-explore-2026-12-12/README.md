@@ -2,7 +2,8 @@
 
 A first look at Eclipse S-CORE v1.0.0-pre as a part, with OpenSOVD and KUKSA. Exploratory: no
 hypothesis was declared before it, it ran in rootless containers and not in a vehicle, and its
-numbers are not in `FACTS.md`. One shared host, stock kernel, userspace timestamps, pinned CPUs.
+numbers are not in `FACTS.md`. One shared host with six virtual machines of other work
+on it, stock kernel, userspace timestamps, pinned CPUs.
 `experiments/exp-020/tools/summarize.py` gives every figure below from the files here.
 
 ## OpenSOVD: request time through the S-CORE diagnostics stack (`sovd.jsonl`)

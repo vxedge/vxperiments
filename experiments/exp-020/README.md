@@ -7,8 +7,8 @@ whose results are in:
   runs, on S-CORE v1.0.0-pre.
 - [`results/exp-020-score-1.0.0-2026-12-23`](../../results/exp-020-score-1.0.0-2026-12-23/README.md): SOVD
   and the launch manager on S-CORE 1.0.0.
-- [`results/exp-020-bridge-2026-12-23`](../../results/exp-020-bridge-2026-12-23/README.md): the KUKSA bridge
-  on a quiet host.
+- [`results/exp-020-bridge-2026-12-23`](../../results/exp-020-bridge-2026-12-23/README.md): the KUKSA bridge,
+  rebuilt and timed again.
 
 | File | What |
 |---|---|

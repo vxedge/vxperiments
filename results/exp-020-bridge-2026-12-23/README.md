@@ -1,7 +1,9 @@
 # exp-020: the KUKSA mw::com bridge, 2026-12-23
 
 The bridge runs of [`exp-020-explore-2026-12-12`](../exp-020-explore-2026-12-12/README.md) repeated
-on a quiet host: no other timed work or CI job ran beside it. Exploratory, as before: rootless
+with no other timed work or CI job beside it. The host was not quiet, though:
+six virtual machines of other work ran on it throughout, as they did on 2026-12-12, so read the
+latencies, p99 above all, with that in mind. Exploratory, as before: rootless
 containers on one host, not a vehicle, not in `FACTS.md`.
 
 Built with `experiments/exp-020/bridge/build-bridge.sh` from the same pinned sources as before:

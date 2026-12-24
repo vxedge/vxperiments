@@ -10,7 +10,8 @@ What changed in the setup:
 - S-CORE 1.0.0 (`reference_integration` `5b94fd0`) instead of v1.0.0-pre of 2026-12-10. OpenSOVD is
   unchanged: S-CORE diagnostics 0.6.1 pins the same gateway (`d5627fd`) and adapter (`14d7859`), so
   `zone/linux/app/cda-ecu-sim` was not rebuilt.
-- The host's kernel was updated between the two runs.
+- The host's kernel was updated between the two runs. Six virtual machines of other work ran on the
+  host during both; their load was not recorded.
 - `lifecycle-faults.py` times a hang to the fallback without requiring the launch manager's
   termination line first. In one attempt S-CORE 1.0.0 switched to the fallback without logging it;
   in the 20 hangs recorded here it always logged it.
@@ -30,7 +31,8 @@ repetitions' p50 / p99 in µs, with the 2026-12-12 value in brackets:
 
 Idle and same-core values are within a few percent at p50. Load on other cores now costs about
 twice as much at p99, although the load copied at a similar rate (11.3 against 12.0 GiB/s,
-`load.txt`). The release and the kernel both changed, so this run cannot say which caused it.
+`load.txt`). The release and the kernel both changed, and the virtual
+machines' load is unknown, so this run cannot say what caused it.
 
 ## Launch manager: reaction to a fault (`lifecycle.csv`)
 
