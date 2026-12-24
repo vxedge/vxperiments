@@ -13,6 +13,11 @@ than a repo tag.
 
 ### Added
 
+- `results/exp-001-repro-2026-12-24`, `results/exp-002b-repro-2026-12-24` and `results/exp-022-repro-2026-12-24`: H1, H3 and
+  H1's control on vxedge 0.36.0 and vxagents 0.3.0 release builds, 75 trials, locks checked, no loss. All three PASS. H1's p99
+  is 0.99x of idle. The control raises p99 from 61.7 µs to 4.2 ms with the load on the probe's own slice. H3's `machine`
+  criterion passes for the first time, by 1.4 µs against a 1 µs bound. The archives are not deposited yet.
+
 - Add `exp-022` 0.1.0, H1 with a control: the same load on the infotainment slice and on the probe's own
   ADAS slice. No result is claimed.
 

@@ -1,0 +1,271 @@
+{
+  "campaign_id": "c-f1cb40838b4a",
+  "state": "succeeded",
+  "experiment_id": "exp-022",
+  "package_digest": "sha256:f67296f43791e440df43c44ae97db908567d8076d596bd0b10162f4245e705f7",
+  "profile": "repro",
+  "caller": "vxedge-cli",
+  "unlocked": false,
+  "trials": [
+    {
+      "id": "r1-idle",
+      "arm": "idle",
+      "repetition": 1,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r1-idle.zip",
+      "sha256": "sha256:685fa6402e6b8e2b25f8cd484a1242a69617dcde3a21591857333a621c283a59"
+    },
+    {
+      "id": "r1-other600",
+      "arm": "other600",
+      "repetition": 1,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 600
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r1-other600.zip",
+      "sha256": "sha256:604231170c0f8846ab76af6f2a048164295222af4f2fec2329c25ac1e19910b2"
+    },
+    {
+      "id": "r1-same100",
+      "arm": "same100",
+      "repetition": 1,
+      "parameters": {
+        "adas_mbps": 100,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r1-same100.zip",
+      "sha256": "sha256:b63f4caafd2c93c013e0cba54bfdfa34e14015ec9366e1212c9ef893d6183448"
+    },
+    {
+      "id": "r1-same600",
+      "arm": "same600",
+      "repetition": 1,
+      "parameters": {
+        "adas_mbps": 600,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r1-same600.zip",
+      "sha256": "sha256:63fff50c2ee87d1cff923b7f9a65de70400841c6bf9896dd4323cc13e07c9c02"
+    },
+    {
+      "id": "r2-idle",
+      "arm": "idle",
+      "repetition": 2,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r2-idle.zip",
+      "sha256": "sha256:14464152224c1c2e950273638b400cc3a999683b07dad39224c8f90dad6e4cfa"
+    },
+    {
+      "id": "r2-other600",
+      "arm": "other600",
+      "repetition": 2,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 600
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r2-other600.zip",
+      "sha256": "sha256:b5760b968d12fc282b79fc2d263e3797e097b79b8e22addc321ffc3898e877eb"
+    },
+    {
+      "id": "r2-same100",
+      "arm": "same100",
+      "repetition": 2,
+      "parameters": {
+        "adas_mbps": 100,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r2-same100.zip",
+      "sha256": "sha256:0fff9889f24876ffd2860eaef6c4535346de5f1a56cc006bc4edc0a34d2291f0"
+    },
+    {
+      "id": "r2-same600",
+      "arm": "same600",
+      "repetition": 2,
+      "parameters": {
+        "adas_mbps": 600,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r2-same600.zip",
+      "sha256": "sha256:c205b369929ff8944dcd098a9f144c6d6f63826bd7297f4e3818680609765764"
+    },
+    {
+      "id": "r3-idle",
+      "arm": "idle",
+      "repetition": 3,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r3-idle.zip",
+      "sha256": "sha256:9ec7e28a29af291558bfc80ac73a4c28258870805dd7020d419a451a566cf06f"
+    },
+    {
+      "id": "r3-other600",
+      "arm": "other600",
+      "repetition": 3,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 600
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r3-other600.zip",
+      "sha256": "sha256:ad3dade4e413c72d1b6b9382e2cee16fb783a05a863d629cea111d2259c7f6e8"
+    },
+    {
+      "id": "r3-same100",
+      "arm": "same100",
+      "repetition": 3,
+      "parameters": {
+        "adas_mbps": 100,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r3-same100.zip",
+      "sha256": "sha256:5cbb65f5207cb744e1c150e060b95e96bdbf3e6bce8d5a631d3f11cd86b71133"
+    },
+    {
+      "id": "r3-same600",
+      "arm": "same600",
+      "repetition": 3,
+      "parameters": {
+        "adas_mbps": 600,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r3-same600.zip",
+      "sha256": "sha256:543d8918df7d4a766c4ac77cea63d3a84b5cc7bc3a6361c8eca7a45232c86dbb"
+    },
+    {
+      "id": "r4-idle",
+      "arm": "idle",
+      "repetition": 4,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r4-idle.zip",
+      "sha256": "sha256:3c89fe8c574dc1e17350954928532377d39554f4cd50b66534e6cd51a692a4a0"
+    },
+    {
+      "id": "r4-other600",
+      "arm": "other600",
+      "repetition": 4,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 600
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r4-other600.zip",
+      "sha256": "sha256:75133f445621ecf5fe43b0b543c34f3e0580ea9fbd529856bc9ae1b70ac00cf5"
+    },
+    {
+      "id": "r4-same100",
+      "arm": "same100",
+      "repetition": 4,
+      "parameters": {
+        "adas_mbps": 100,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r4-same100.zip",
+      "sha256": "sha256:643132637b6cb995600092c8069ab4118c77af586c7c50a4f351867db7305935"
+    },
+    {
+      "id": "r4-same600",
+      "arm": "same600",
+      "repetition": 4,
+      "parameters": {
+        "adas_mbps": 600,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r4-same600.zip",
+      "sha256": "sha256:0155e38ff67e07b205a82936e224855c99204627bd3287cdfc5185e24896c2df"
+    },
+    {
+      "id": "r5-idle",
+      "arm": "idle",
+      "repetition": 5,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r5-idle.zip",
+      "sha256": "sha256:18d23cc20b32eb465681f564b52dad28da04db83bdb3818561b589c1c0506990"
+    },
+    {
+      "id": "r5-other600",
+      "arm": "other600",
+      "repetition": 5,
+      "parameters": {
+        "adas_mbps": 0,
+        "info_mbps": 600
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r5-other600.zip",
+      "sha256": "sha256:b5cfec4002b0a87939fd91d05d0bbf560750ba4fc03597d1dd0f67ce6ac3eee0"
+    },
+    {
+      "id": "r5-same100",
+      "arm": "same100",
+      "repetition": 5,
+      "parameters": {
+        "adas_mbps": 100,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r5-same100.zip",
+      "sha256": "sha256:0ae748e387cf9ed5a773ada2c6bd9089f4a439511e4c7d9fba9fe0f2202f929c"
+    },
+    {
+      "id": "r5-same600",
+      "arm": "same600",
+      "repetition": 5,
+      "parameters": {
+        "adas_mbps": 600,
+        "info_mbps": 0
+      },
+      "state": "succeeded",
+      "phase": "teardown",
+      "archive": "r5-same600.zip",
+      "sha256": "sha256:2a1693d4a4bad64f89134c91613724fc01a8820e2ec576eb67aeffcfdbb56594"
+    }
+  ]
+}
