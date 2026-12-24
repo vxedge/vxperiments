@@ -1,0 +1,1 @@
+{"Vehicle": {"type": "branch", "description": "v", "children": {"Clock": {"type": "sensor", "datatype": "double", "description": "the sender's monotonic clock, ms"}}}}

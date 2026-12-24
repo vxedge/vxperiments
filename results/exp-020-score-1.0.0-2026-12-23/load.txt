@@ -1,0 +1,10 @@
+other 1 {"workers": 8, "buffer_mib": 64, "allowed_cpus": 8, "seconds": 21.272, "copied_bytes": 260650827776, "copy_gib_per_s": 11.41}
+same 1 {"workers": 4, "buffer_mib": 64, "allowed_cpus": 4, "seconds": 37.907, "copied_bytes": 512980156416, "copy_gib_per_s": 12.6}
+other 2 {"workers": 8, "buffer_mib": 64, "allowed_cpus": 8, "seconds": 18.795, "copied_bytes": 243135414272, "copy_gib_per_s": 12.05}
+same 2 {"workers": 4, "buffer_mib": 64, "allowed_cpus": 4, "seconds": 37.955, "copied_bytes": 512980156416, "copy_gib_per_s": 12.59}
+same 3 {"workers": 4, "buffer_mib": 64, "allowed_cpus": 4, "seconds": 38.505, "copied_bytes": 518952845312, "copy_gib_per_s": 12.55}
+other 3 {"workers": 8, "buffer_mib": 64, "allowed_cpus": 8, "seconds": 19.872, "copied_bytes": 233941499904, "copy_gib_per_s": 10.96}
+other 4 {"workers": 8, "buffer_mib": 64, "allowed_cpus": 8, "seconds": 24.385, "copied_bytes": 282998079488, "copy_gib_per_s": 10.81}
+same 4 {"workers": 4, "buffer_mib": 64, "allowed_cpus": 4, "seconds": 36.31, "copied_bytes": 461440548864, "copy_gib_per_s": 11.84}
+other 5 {"workers": 8, "buffer_mib": 64, "allowed_cpus": 8, "seconds": 23.036, "copied_bytes": 273535729664, "copy_gib_per_s": 11.06}
+same 5 {"workers": 4, "buffer_mib": 64, "allowed_cpus": 4, "seconds": 38.936, "copied_bytes": 509826039808, "copy_gib_per_s": 12.19}

@@ -1,0 +1,12 @@
+{"sender": "bridge", "rep": 1, "broker_cpu_pct": 2.0, "latency": {"count": 2000, "min_us": 94.3, "p50_us": 1154.1, "p90_us": 1998.6, "p99_us": 2199.9, "max_us": 2238.7}}
+{"sender": "grpc", "rep": 1, "broker_cpu_pct": 1.5, "latency": {"count": 2000, "min_us": 199.9, "p50_us": 287.1, "p90_us": 315.0, "p99_us": 333.3, "max_us": 365.8}}
+{"sender": "grpc", "rep": 2, "broker_cpu_pct": 1.5, "latency": {"count": 2000, "min_us": 203.4, "p50_us": 270.8, "p90_us": 300.2, "p99_us": 324.6, "max_us": 1092.3}}
+{"sender": "bridge", "rep": 2, "broker_cpu_pct": 2.0, "latency": {"count": 2000, "min_us": 118.0, "p50_us": 1165.1, "p90_us": 2013.9, "p99_us": 2201.7, "max_us": 2254.1}}
+{"sender": "bridge", "rep": 3, "broker_cpu_pct": 2.0, "latency": {"count": 2000, "min_us": 122.7, "p50_us": 1181.4, "p90_us": 2011.4, "p99_us": 2208.3, "max_us": 3450.4}}
+{"sender": "grpc", "rep": 3, "broker_cpu_pct": 1.5, "latency": {"count": 2000, "min_us": 207.4, "p50_us": 277.8, "p90_us": 307.5, "p99_us": 331.7, "max_us": 1156.1}}
+{"sender": "grpc", "rep": 4, "broker_cpu_pct": 1.6, "latency": {"count": 2000, "min_us": 201.9, "p50_us": 298.6, "p90_us": 315.1, "p99_us": 329.4, "max_us": 483.7}}
+{"sender": "bridge", "rep": 4, "broker_cpu_pct": 2.0, "latency": {"count": 2000, "min_us": 125.0, "p50_us": 1203.4, "p90_us": 2032.4, "p99_us": 2207.6, "max_us": 2248.7}}
+{"sender": "bridge", "rep": 5, "broker_cpu_pct": 2.1, "latency": {"count": 2000, "min_us": 133.7, "p50_us": 1189.4, "p90_us": 2023.0, "p99_us": 2212.5, "max_us": 2267.3}}
+{"sender": "grpc", "rep": 5, "broker_cpu_pct": 1.5, "latency": {"count": 2000, "min_us": 210.5, "p50_us": 300.8, "p90_us": 317.9, "p99_us": 333.1, "max_us": 374.3}}
+{"sender": "none", "broker": "bridge", "broker_cpu_pct": 0.0}
+{"sender": "none", "broker": "grpc", "broker_cpu_pct": 0.0}
