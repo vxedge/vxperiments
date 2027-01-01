@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds the KUKSA mw::com bridge of exp-020 from pinned sources, twice: as upstream wrote it, and
-# with 0001-sleep-when-no-data.patch. Also builds the S-CORE app it links against.
+# Builds the KUKSA mw::com bridge of exp-020 from pinned sources, three times: as upstream wrote it,
+# with 0001-sleep-when-no-data.patch, and with 0002-wait-for-the-receive-handler.patch. Also builds the S-CORE app it links against.
 #
 # Usage: build-bridge.sh WORK_DIR
-# Leaves WORK_DIR/run (upstream) and WORK_DIR/run-patched, each holding databroker-mw-com, score-app
+# Leaves WORK_DIR/run (upstream), WORK_DIR/run-patched and WORK_DIR/run-receive, each holding databroker-mw-com, score-app
 # and the configurations of this folder, ready for tools/bridge-campaign.sh.
 # Needs git, curl, a Rust toolchain and a C++ compiler; Bazel is downloaded and checked here.
 # Takes about 25 minutes on 16 cores and some 13 GB in WORK_DIR.
@@ -55,4 +55,7 @@ build() { # RUN_DIR
 build run
 patch -p1 < "$here/0001-sleep-when-no-data.patch"
 build run-patched
+patch -R -p1 < "$here/0001-sleep-when-no-data.patch"
+patch -p1 < "$here/0002-wait-for-the-receive-handler.patch"
+build run-receive
 sha256sum "$W"/run*/databroker-mw-com "$W"/run*/score-app

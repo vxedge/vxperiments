@@ -9,6 +9,8 @@ whose results are in:
   and the launch manager on S-CORE 1.0.0.
 - [`results/exp-020-bridge-2026-12-23`](../../results/exp-020-bridge-2026-12-23/README.md): the KUKSA bridge,
   rebuilt and timed again.
+- [`results/exp-020-bridge-receive-2026-12-24`](../../results/exp-020-bridge-receive-2026-12-24/README.md):
+  the bridge waiting for S-CORE's receive notification.
 
 | File | What |
 |---|---|
@@ -16,4 +18,4 @@ whose results are in:
 | `tools/lifecycle-faults.py` | crash and hang injection into an app S-CORE supervises |
 | `tools/kuksalat.py`, `tools/bridge-campaign.sh` | a signal's time through the KUKSA databroker, by sender |
 | `tools/summarize.py` | the tables, from a results folder |
-| `bridge/` | the S-CORE example the KUKSA bridge links against, the configurations, and a trial patch |
+| `bridge/` | the S-CORE example the KUKSA bridge links against, the configurations, and two trial patches |
