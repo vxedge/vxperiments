@@ -128,6 +128,9 @@ jobs:
       - name: Check speed producer verdicts on synthetic archives
         working-directory: vxperiments
         run: python3 -B scripts/test_onboard_verdict.py
+      - name: Check backlog timing and verdicts on synthetic archives
+        working-directory: vxperiments
+        run: python3 -B scripts/test_backlog.py
       - name: Verdict parity
         # vxedge's verdict engine, judging each package's criteria, must give the published
         # verdict on every full published dataset that holds samples. The archives come from the

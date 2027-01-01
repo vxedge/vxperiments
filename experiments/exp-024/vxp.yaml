@@ -1,0 +1,11 @@
+schema: vxp/1
+id: vxedge/exp-024
+version: 0.1.0
+entry: main.yaml
+title: Vehicle.Speed subscriber backlog on an isolated ECU bench
+license: Apache-2.0
+authors: [{ org: vxedge }]
+requires:
+  vxedge: ">=0.36.0"
+  gpu: none
+  backends: [container]

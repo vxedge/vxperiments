@@ -56,6 +56,7 @@ summaries stay in git.
 | `exp-019` | [`experiments/exp-019`](experiments/exp-019) | A CAN FD command through a zone gateway, under uplink load |
 | `exp-021` | [`experiments/exp-021`](experiments/exp-021) | Read-only onboard speed producer and isolated subscription control |
 | `exp-022` | [`experiments/exp-022`](experiments/exp-022) | H1 with a same-slice control: the same load on the infotainment slice and on the ADAS slice |
+| `exp-024` | [`experiments/exp-024`](experiments/exp-024) | Vehicle.Speed subscriber backlog, offline bench capture analysis and synthetic control |
 
 [`catalog.yaml`](catalog.yaml) lists each package's id, version, package digest, hypothesis,
 registry reference and frozen campaign. Each package's README says what it measures, what its
