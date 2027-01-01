@@ -166,3 +166,15 @@ packages:
   folder: experiments/exp-022
   registry: ghcr.io/vxedge/experiments/exp-022:0.1.0
   frozen_campaign: null
+- alias: exp-024
+  id: vxedge/exp-024
+  version: 0.1.0
+  digest: sha256:c8e3bdc81209ede8e71931b890ea7c720f9afbee4f97b327f95da8e4c2f860ae
+  title: Vehicle.Speed subscriber backlog on an isolated ECU bench
+  hypothesis:
+    id: subscriber-backlog
+    statement: Under subscriber load, paired median Vehicle.Speed delivery and queue delay increase by
+      at least 10 ms with deeper queues, stable upstream timing and recovery after load removal.
+  folder: experiments/exp-024
+  registry: ghcr.io/vxedge/experiments/exp-024:0.1.0
+  frozen_campaign: null

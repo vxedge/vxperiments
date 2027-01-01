@@ -13,6 +13,10 @@ than a repo tag.
 
 ### Added
 
+- exp-024 measures Vehicle.Speed queue and delivery delays in paired
+  bench archives. Includes a synthetic control and negative verdict tests.
+  No physical result is reported.
+
 - exp-020, an exploration of Eclipse S-CORE with OpenSOVD and KUKSA, not yet a package: its tools, and three
   result folders (`exp-020-explore-2026-12-12`, `exp-020-score-1.0.0-2026-12-23`, `exp-020-bridge-2026-12-23`).
   Rootless containers on one host, no hypothesis declared, no verdict, and no figure in `FACTS.md`.

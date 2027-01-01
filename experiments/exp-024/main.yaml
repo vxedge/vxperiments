@@ -1,0 +1,42 @@
+kind: experiment
+id: exp-024
+vehicles: [backlog-observer]
+baseline: bl-exp-024
+network:
+  slices:
+    - { id: adas, mode: vlan, vlan: 100 }
+services:
+  telemetry:
+    id: telemetry-01
+    type: telemetry
+    image: { url: local/vxtelemetry:host-process, kind: container }
+    config: { interval_s: 2, duration_s: 60 }
+hypothesis:
+  id: subscriber-backlog
+  statement: Under subscriber load, paired median Vehicle.Speed delivery and queue delay increase by at least 10 ms with deeper queues, stable upstream timing and recovery after load removal.
+campaign:
+  duration_s: 120
+  repetitions: 5
+  profiles:
+    quick: { repetitions: 1 }
+    repro: { repetitions: 5 }
+
+# The default campaign is a deterministic measurement control only.
+checks:
+  tools:
+    reader: { image: ghcr.io/vxedge/parts/svc/signal/app/kuksa-v2-client:0.1.0@sha256:aed1c8d13ff7a421d3bd0907956cf1934b954bc0698fef8a84daa1e0dc890aaa, entrypoint: [python3, -I, /vx/tools/backlog.py] }
+  steps:
+    - { id: paired, tool: reader, on: hpc1, args: [control], files: { /vx/tools/backlog.py: tools/backlog.py } }
+  cases:
+    - { id: blocks, step: paired, where: { op: block }, field: block, sequence: [1, 2, 3, 4, 5, 6] }
+    - { id: unique-summary, step: paired, where: { op: summary }, count: 1 }
+    - { id: complete, step: paired, where: { op: summary, blocks: 6, samples_per_arm: 600 }, count: 1 }
+    - { id: delivery, compare: { lhs: { step: paired, where: { op: summary }, field: delivery_floor_us }, op: ge, rhs: { value: 10000 } } }
+    - { id: delay, compare: { lhs: { step: paired, where: { op: summary }, field: wait_floor_us }, op: ge, rhs: { value: 10000 } } }
+    - { id: depth, compare: { lhs: { step: paired, where: { op: summary }, field: depth_floor }, op: ge, rhs: { value: 1 } } }
+    - { id: upstream, compare: { lhs: { step: paired, where: { op: summary }, field: upstream_ceiling_us }, op: le, rhs: { value: 10000 } } }
+    - { id: recovery, compare: { lhs: { step: paired, where: { op: summary }, field: recovery_ceiling_us }, op: le, rhs: { value: 10000 } } }
+    - { id: drained, compare: { lhs: { step: paired, where: { op: summary }, field: residual_depth }, op: le, rhs: { value: 0 } } }
+criteria:
+  - id: subscriber-backlog
+    cases: [blocks, unique-summary, complete, delivery, delay, depth, upstream, recovery, drained]
