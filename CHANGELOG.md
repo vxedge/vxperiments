@@ -11,6 +11,12 @@ than a repo tag.
 
 ## [Unreleased]
 
+### Changed
+
+- exp-024 0.1.1 targets sustained backlog at 10 Hz. Synthetic queue
+  counts now follow FIFO timestamps, with controls across the 100 ms
+  wait boundary. Verdict thresholds are unchanged.
+
 ### Added
 
 - exp-024 measures Vehicle.Speed queue and delivery delays in paired

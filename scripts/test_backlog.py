@@ -117,6 +117,14 @@ class Backlog(unittest.TestCase):
 
         rows = observations(runs())
         self.assertEqual(evaluate(rows), "pass")
+        for added in (10000, 20000, 50000, 90000, 95000, 95001, 105000):
+            with self.subTest(added_us=added):
+                data = list(reader["control"](added))
+                expected = int(added > 95000)
+                self.assertEqual(data[1]["depth"][:2], [[0, 0], [1, expected]])
+                measured = observations(data)
+                self.assertEqual(measured[-1]["depth_floor"], expected)
+                self.assertEqual(evaluate(measured), "pass" if expected else "fail")
         for incomplete in (rows[1:], rows[:-1], rows + rows[-1:]):
             self.assertNotEqual(evaluate(incomplete), "pass")
         for scenario in ("no delay", "upstream", "flat depth", "no recovery", "not drained"):
