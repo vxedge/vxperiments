@@ -36,6 +36,10 @@ release-build reruns of H1 and H3, all pass. The bash runners and the analysis n
 campaign and judges its criteria. They stay at the `v0.2.1` tag. The ten packages of 0.2.1 all have new versions; only
 exp-014's experiment changed.
 
+> Clarification, 1 January 2027 — The exp-010 pass refers to November.
+> December’s 25-trial reproduction failed H2 (1.107×, limit 1.006×).
+> Tool versions differed. The cause remains unknown.
+
 ### Added
 
 - `results/exp-001-repro-2026-12-24`, `results/exp-002b-repro-2026-12-24` and `results/exp-022-repro-2026-12-24`: H1, H3 and

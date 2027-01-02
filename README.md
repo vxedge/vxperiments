@@ -21,11 +21,17 @@ hypothesis gets its own experiment.
 | `exp-001` | **H1**: VLAN + tc queue-tree reservations keep ADAS p99 near baseline under infotainment load | **Holds**: p99 0.91× baseline at 600 mbit | [`results/exp-001/`](results/exp-001/exp-001-summary.md) |
 | `exp-002` → `exp-002b` | **H3**: virtual-ECU packaging affects zone-to-compute latency | **Holds**: virtio transport dominant (Δp50 −26.0 µs) | [`results/exp-002b/`](results/exp-002b/exp-002b-summary.md) |
 | `exp-003` | **H4**: co-located OTA does not compromise the ADAS slice | **Holds**: Δp50 −0.3 µs, inside IQR | [`results/exp-003/`](results/exp-003/exp-003-summary.md) |
-| `exp-010` | **H2**: real S-NSSAI slicing vs static VLAN mapping | **Holds**: p99 growth 0.95× vs 0.91× | [`results/exp-010/`](results/exp-010/exp-010-summary.md) |
+| `exp-010` | **H2**: real S-NSSAI slicing vs static VLAN mapping | **Mixed** · original p99 growth 0.95× vs 0.91× | [`results/exp-010/`](results/exp-010/exp-010-summary.md) |
 | `exp-005` | Cold-start / first-packet latency after zone boot | Effect confirmed in 20 of 20 reps | [`experiments/exp-005/`](experiments/exp-005/) |
 | `exp-014` | Wiring-harness topology: star, daisy chain and ring | Effect holds; the ring bounds the farthest zone at two hops | [`results/exp-014-repro-2026-11-13/`](results/exp-014-repro-2026-11-13/exp-014-summary.md) |
 | `exp-016` | The Kuksa databroker measured across a slice | +8 µs publish, +11 µs actuate at p50 | [`results/broker-slice-main-2026-11-04/`](results/broker-slice-main-2026-11-04/) |
 | `exp-018` | DDS, SOME/IP and CAN-signal traffic against the ADAS slice | **Holds**: p99 53.4–55.7 µs, 53.7 µs idle | [`results/exp-018-repro-2026-11-13/`](results/exp-018-repro-2026-11-13/exp-018-summary.md) |
+
+H2 had mixed results. The 13 November 2026 reproduction passed with p99
+growth of 0.972× against a 1.006× limit. The 21 December reproduction
+`c-350ec5237b45` completed all 25 trials and failed at 1.107× against the
+same limit. vxprobe and vxtraffic were 0.2.3 in November and 0.1.1 in
+December. December’s CPU governor was unrecorded. The cause remains unknown.
 
 The summaries in `results/` are the primary record. Every number published from them is
 registered in [`docs/FACTS.md`](https://github.com/vxedge/docs/blob/main/FACTS.md), the one file the
