@@ -13,7 +13,7 @@ services:
     config: { interval_s: 2, duration_s: 60 }
 hypothesis:
   id: subscriber-backlog
-  statement: Under subscriber load, paired median Vehicle.Speed delivery and queue delay increase by at least 10 ms with deeper queues, stable upstream timing and recovery after load removal.
+  statement: At 10 Hz sustained subscriber backlog raises median pending depth by at least one earlier item in every block, with delivery and queue delay increases of at least 10 ms after uncertainty, stable upstream timing and recovery.
 campaign:
   duration_s: 120
   repetitions: 5

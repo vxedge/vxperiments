@@ -11,6 +11,12 @@ than a repo tag.
 
 ## [Unreleased]
 
+### Changed
+
+- exp-024 0.1.1 targets sustained backlog at 10 Hz. Synthetic queue
+  counts now follow FIFO timestamps, with controls across the 100 ms
+  wait boundary. Verdict thresholds are unchanged.
+
 ### Added
 
 - exp-024 measures Vehicle.Speed queue and delivery delays in paired
@@ -29,6 +35,10 @@ same-slice control). exp-014 gains a ring harness. Live campaigns of exp-010, ex
 release-build reruns of H1 and H3, all pass. The bash runners and the analysis notebooks are gone: vxedge runs every
 campaign and judges its criteria. They stay at the `v0.2.1` tag. The ten packages of 0.2.1 all have new versions; only
 exp-014's experiment changed.
+
+> Clarification, 1 January 2027 — The exp-010 pass refers to November.
+> December’s 25-trial reproduction failed H2 (1.107×, limit 1.006×).
+> Tool versions differed. The cause remains unknown.
 
 ### Added
 

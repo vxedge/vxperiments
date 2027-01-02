@@ -1,15 +1,15 @@
 schema: vxp-lock/1
 package:
   id: vxedge/exp-024
-  version: 0.1.0
+  version: 0.1.1
 locked_with: 0.36.0
 files:
-  README.md: sha256:e484964289fa041160a8f0bbf67aa64f5646a14c17610f74c4b509123d9d1ec2
-  main.yaml: sha256:9640e73a369da469716bd94925e22da508ce9ef029872cc3cdf8e59e17e9fedb
+  README.md: sha256:cef5a8c5391584d83bd80841ced5d2c3ae66dfbd60481742c99ba23f4108533f
+  main.yaml: sha256:400ea920215ec8090d511b2d8d459cbae9eeaaed026b7bedd843362b9a0d2388
   parts.yaml: sha256:ea219e30a8ab8f2515216f99bc5308bce7e17bf1a4a5b598aa52aee5b848c54e
-  tools/backlog.py: sha256:af62a7443b3f974bb02abae00a0cf885f8e5380170c12afbfff6d63365120b38
+  tools/backlog.py: sha256:03e40d47d5d7b430628e57273ffb24f6dd4f82581f2bfdf8ea3bdc759162d16e
   vehicle.yaml: sha256:a6919fa870ba76427dede846bf39ba68543c9f81a4654956cc8fe91a18cedcc4
-  vxp.yaml: sha256:4109e03a23c474e9d53c892e4c96f55ade9ccf6739c0b76b7ced0f32af30f80e
+  vxp.yaml: sha256:a203174a900a896302edbd2f9b83dff3a0102fb3e112b73a91a4b93ba3a6b81c
 parts: []
 images:
 - ref: ghcr.io/vxedge/parts/agent/probe/app/vxprobe:0.1.1

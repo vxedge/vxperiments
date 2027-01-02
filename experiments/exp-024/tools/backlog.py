@@ -1,4 +1,5 @@
 """Reduce sealed Vehicle.Speed bench captures to paired measurements. No device I/O."""
+from bisect import bisect_right
 import hashlib
 import json
 import re
@@ -55,19 +56,23 @@ def capture(path, expected, package):
     return runs
 
 
-def control():
+def control(added_us=150000):
     """Known positive signal for exercising the measurement path without a bench."""
     for index, arm in enumerate("".join(ORDERS)):
         start = 1700000000000000 + index * 80000000
-        wait = 155000 if arm == "L" else 5000
+        wait = 5000 + (added_us if arm == "L" else 0)
         streams = {}
         for stage, delay in zip(STAGES, (0, 5000, 10000, 10000 + wait)):
             streams[stage] = [[i, i % 2 * 20, start + i * 100000 + delay] for i in range(700)]
+        # Count earlier FIFO items still pending just before this enqueue.
+        ends = [row[2] for row in streams["consume"]]
+        depth = [[i, i - bisect_right(ends, t, 0, i)]
+                 for i, _, t in streams["enqueue"]]
         calibration = dict(before=[start, start, 100], after=[start+71000000, start+71000000, 100],
                            drift_ppm=20)
         yield dict(arm=arm, run=str(index), boot="fixture", start_us=start, load_milli=0,
                    continuous=True, clocks={stage: calibration for stage in STAGES},
-                   depth=[[i, int(arm == "L")] for i in range(700)], streams=streams)
+                   depth=depth, streams=streams)
 
 
 def clock(clock_data, start):

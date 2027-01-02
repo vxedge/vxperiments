@@ -94,6 +94,14 @@ identifies synthetic or bench origin. The reducer never issues verdicts.
 
 ## Interpretation
 
+The target is sustained backlog at 10 Hz. A 10 ms delay alone is
+insufficient. Count earlier items still pending at enqueue, excluding
+dequeues at the same instant. With exact 100 ms spacing, no other traffic
+and constant FIFO wait, the previous item remains only for waits over
+100 ms. With the control’s 5 ms baseline this takes more than 95 ms of
+added delay. The synthetic control derives depth from timestamps. Real
+spacing and service vary, so use observed depth on the bench.
+
 Compare each arm's median over 600 retained occurrences. Require the load
 increase in publish-to-dequeue and enqueue-to-dequeue to reach 10 ms in
 every block after subtracting the two arms' worst delay errors. Require a
